@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Operation: Pillow Fort</title>
+<meta name="claude:search" content="Operation: Pillow Fort, a cartoon tower defense game. Place kid inventions such as sock slingers, marshmallow mortars and wind-up ducks to stop bumbling burglars reaching a pillow fort. Five rooms, a picture-book story, a tutorial and an endless mode, on a snowy night. Also: TD game, home defense game, browser game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A free tower defense game. Two kids, one dog, a snowstorm, and a gang of very bad burglars.">
+<meta name="theme-color" content="#1d2350">
+<meta property="og:title" content="Operation: Pillow Fort">
+<meta property="og:description" content="Defend the pillow fort with sock slingers, marshmallow mortars and wind-up ducks.">
+<meta property="og:image" content="assets/cover.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<main id="menus"></main>
+<section id="game" hidden aria-label="Game board">
+  <header id="hud">
+    <span class="chip" id="hud-pillows" title="Pillows left"><img alt="Pillows"><b>20</b></span>
+    <span class="chip" id="hud-gears" title="Gears to spend"><img alt="Gears"><b>0</b></span>
+    <span class="chip" id="hud-wave" title="Wave"><b>Wave 0</b></span>
+    <button class="btn sq" id="b-speed" aria-label="Game speed">1x</button>
+    <button class="btn sq" id="b-pause" aria-label="Pause"><img alt=""></button>
+  </header>
+  <div id="stage"><canvas id="board"></canvas><div id="hint" role="status"></div><div id="banner"></div><div id="boss"><b></b><i><u></u></i></div><div id="news"></div></div>
+  <footer id="dock"><div id="cards"></div><div id="helpers"></div><button class="btn go" id="b-go"><span></span><small></small></button><div id="info" hidden></div></footer>
+</section>
+<div id="talk" hidden></div>
+<div id="spot" hidden></div>
+<div id="modal" hidden></div>
+<noscript>This game needs JavaScript turned on.</noscript>
+<script src="js/version.js"></script>
+<script src="js/data/towers.js"></script>
+<script src="js/data/enemies.js"></script>
+<script src="js/data/levels.js"></script>
+<script src="js/data/story.js"></script>
+<script src="js/core/save.js"></script>
+<script src="js/core/audio.js"></script>
+<script src="js/art/draw.js"></script>
+<script src="js/art/characters.js"></script>
+<script src="js/art/inventions.js"></script>
+<script src="js/art/rooms.js"></script>
+<script src="js/art/scenes.js"></script>
+<script src="js/art/icons.js"></script>
+<script src="js/game/engine.js"></script>
+<script src="js/game/render.js"></script>
+<script src="js/ui/menus.js"></script>
+<script src="js/ui/play.js"></script>
+<script src="js/ui/tutorial.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
