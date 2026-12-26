@@ -13,13 +13,18 @@
     coach: { name: 'Coach', nerve: 130, speed: 0.75, gears: 16, steals: 1, cheer: 0.4, note: 'His whistle makes nearby burglars hustle.' },
     coat: { name: 'Just One Tall Man', nerve: 150, speed: 0.75, gears: 9, steals: 3, split: ['raccoon', 3], note: 'Three raccoons in a trench coat. Nobody has noticed.' },
     raccoon: { name: 'Raccoon', nerve: 42, speed: 1.35, gears: 4, steals: 1, note: 'Works for snacks.' },
+    digger: { name: 'Tunnel Tim', nerve: 125, speed: 0.8, gears: 13, steals: 1, burrow: 5, note: 'Digs under your inventions, then pops back up. Lost, usually.' },
+    wrap: { name: 'Bubble Wrap Bob', nerve: 130, speed: 0.7, gears: 14, steals: 2, wrap: 9, note: 'Every hit just pops a bubble until the wrap runs out. Use fast inventions.' },
     bossGus: { name: 'Big Gus', boss: 1, nerve: 640, speed: 0.42, gears: 80, steals: 6, pad: 3, note: 'The muscle. Mostly here for the leftovers.' },
     bossWheels: { name: 'Wheels McSkid', boss: 1, nerve: 1450, speed: 0.6, gears: 120, steals: 8, dash: 6, note: 'The getaway driver. Floors it every few seconds.' },
     bossChef: { name: 'Chef Swipe', boss: 1, nerve: 2500, speed: 0.45, gears: 150, steals: 8, throwT: 5.5, throwK: 'dough', note: 'Lobs sticky dough that jams your inventions.' },
     bossMagic: { name: 'The Great Fumblini', boss: 1, nerve: 3300, speed: 0.48, gears: 180, steals: 10, warp: 7, hideAfter: 1.6, note: 'Poof! He vanishes and pops up farther along.' },
-    bossMort: { name: 'Mortimer Fumblewick', boss: 2, nerve: 6400, speed: 0.36, gears: 300, steals: 20, throwT: 7, throwK: 'claw', phases: [0.66, 0.33], note: 'The mastermind, driving the Grab-O-Tron 3000.' }
+    bossMort: { name: 'Mortimer Fumblewick', boss: 2, nerve: 6400, speed: 0.36, gears: 300, steals: 20, throwT: 7, throwK: 'claw', phases: [0.66, 0.33], note: 'The mastermind, driving the Grab-O-Tron 3000.' },
+    bossDrip: { name: 'Big Drip', boss: 1, nerve: 4600, speed: 0.44, gears: 220, steals: 10, throwT: 5.5, throwK: 'plunger', note: 'A plumber gone wrong. Flings plungers that jam inventions.' },
+    bossSled: { name: 'Baron von Slush', boss: 1, nerve: 5400, speed: 0.5, gears: 240, steals: 10, dash: 5, phases: [0.5], note: 'Three-time sledding champion of his own driveway.' },
+    bossMum: { name: 'Mother Fumblewick', boss: 2, nerve: 8800, speed: 0.34, gears: 400, steals: 20, throwT: 6, throwK: 'yarn', phases: [0.75, 0.5, 0.25], note: 'Mortimer\'s mother. Eighty-one years old and never once been told no.' }
   };
-  OPF.ENEMY_ORDER = ['tip', 'scoot', 'gus', 'rain', 'plant', 'balloon', 'coach', 'coat', 'raccoon', 'bossGus', 'bossWheels', 'bossChef', 'bossMagic', 'bossMort'];
+  OPF.ENEMY_ORDER = ['tip', 'scoot', 'gus', 'rain', 'plant', 'balloon', 'coach', 'coat', 'raccoon', 'digger', 'wrap', 'bossGus', 'bossWheels', 'bossChef', 'bossMagic', 'bossMort', 'bossDrip', 'bossSled', 'bossMum'];
   /* Things they shout as they run away */
   OPF.YELPS = ['I quit!', 'Not the socks!', 'My eyebrows!', 'I want my mom!', 'Too fluffy!', 'Nope nope nope', 'I was never here!', 'So sticky!', 'Tell no one!', 'Retreat!', 'I need a nap', 'Worst job ever', 'Hee hee... stop!', 'My good shoes!'];
 })(window.OPF = window.OPF || {});

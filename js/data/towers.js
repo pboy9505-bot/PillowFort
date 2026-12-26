@@ -94,16 +94,62 @@
       B: { name: 'Duck Parade', text: 'Three ducks in a row. Quack, quack, quack.', cost: 350, dmg: 88, rate: 0.36, range: 2.3, bumps: 6, reach: 9, multi: 3 }
     }
   };
-  OPF.TOWER_ORDER = ['sock', 'mallow', 'goo', 'bubble', 'tickle', 'lamp', 'boom', 'duck'];
+  Object.assign(OPF.TOWERS, {
+    corn: {
+      name: 'Popcorn Popper', short: 'Popcorn', unlock: 0,
+      blurb: 'Pops a burst of kernels in every direction. Brilliant up close.',
+      good: 'Tight corners', weak: 'Padded burglars, short reach',
+      levels: [
+        { cost: 130, dmg: 8, rate: 0.85, range: 1.7, burst: 6 },
+        { cost: 100, dmg: 12, rate: 0.95, range: 1.8, burst: 7 },
+        { cost: 170, dmg: 18, rate: 1.05, range: 1.9, burst: 8 }],
+      A: { name: 'Caramel Corn', text: 'Sticky kernels slow everyone they hit.', cost: 300, dmg: 22, rate: 1.1, range: 2, burst: 9, slow: 0.35, slowT: 1.4 },
+      B: { name: 'Kettle Storm', text: 'A roaring blizzard of popcorn.', cost: 330, dmg: 21, rate: 1.2, range: 2.05, burst: 18 }
+    },
+    snow: {
+      name: 'Snow Machine', short: 'Snow', unlock: 2,
+      blurb: 'Blasts snow that chills burglars. Hit them enough and they freeze solid.',
+      good: 'Fast burglars, crowds', weak: 'Low fluster',
+      levels: [
+        { cost: 130, dmg: 13, rate: 0.9, range: 2.4, splash: 0.65, slow: 0.22, slowT: 1.6, chill: 5, ice: 1.1 },
+        { cost: 110, dmg: 22, rate: 1, range: 2.55, splash: 0.7, slow: 0.27, slowT: 1.7, chill: 5, ice: 1.3 },
+        { cost: 180, dmg: 36, rate: 1.1, range: 2.7, splash: 0.75, slow: 0.32, slowT: 1.8, chill: 4, ice: 1.5 }],
+      A: { name: 'Shaken Snow Globe', text: 'Huge flurries that chill half the room.', cost: 320, dmg: 40, rate: 1.1, range: 2.9, splash: 1.35, slow: 0.36, slowT: 2, chill: 4, ice: 1.5 },
+      B: { name: 'Deep Freeze', text: 'Freezes in two hits. Frozen burglars take 60% more fluster.', cost: 340, dmg: 52, rate: 1.1, range: 2.8, splash: 0.8, slow: 0.36, slowT: 2, chill: 2, ice: 1.6, crack: 1.6 }
+    },
+    bank: {
+      name: 'Piggy Bank', short: 'Piggy', unlock: 3, dials: ['power'],
+      blurb: 'Pays out gears after every wave. Only your first 3 pay, so buy early.',
+      good: 'Long rooms', weak: 'Does not fight',
+      levels: [
+        { cost: 150, range: 1.2, pay: 34 },
+        { cost: 110, range: 1.2, pay: 58 },
+        { cost: 170, range: 1.2, pay: 92 }],
+      A: { name: 'Golden Piggy', text: 'Solid gold. Pays far more every wave.', cost: 280, range: 1.2, pay: 160 },
+      B: { name: 'Coin Fountain', text: 'Pays a little more, and burglars nearby drop 60% more gears.', cost: 260, range: 2.6, pay: 105, gold: 0.6 }
+    },
+    plane: {
+      name: 'Paper Airplane Launcher', short: 'Planes', unlock: 4,
+      blurb: 'Folds and fires airplanes clear across the room. Pointy enough for pads.',
+      good: 'Bosses, long range', weak: 'Slow, one at a time',
+      levels: [
+        { cost: 170, dmg: 72, rate: 0.36, range: 5.2 },
+        { cost: 150, dmg: 125, rate: 0.4, range: 5.6 },
+        { cost: 240, dmg: 215, rate: 0.44, range: 6 }],
+      A: { name: 'Paper Squadron', text: 'Launches three airplanes at three burglars.', cost: 380, dmg: 215, rate: 0.46, range: 6.4, multi: 3 },
+      B: { name: 'Origami Dragon', text: 'One magnificent dragon that bowls through a whole crowd.', cost: 420, dmg: 560, rate: 0.4, range: 6.6, blast: 0.95 }
+    }
+  });
+  OPF.TOWER_ORDER = ['sock', 'mallow', 'goo', 'bubble', 'corn', 'tickle', 'lamp', 'boom', 'snow', 'duck', 'bank', 'plane'];
   OPF.SELL = 0.75;
 
   /* Tune-ups: every invention has three dials you can raise separately, at any
-     level, on top of its normal upgrades. step = bonus per notch (3 notches).
-     price = share of the invention's own price for notch 1, 2 and 3. */
+     level, on top of its normal upgrades. step = bonus per notch (5 notches).
+     price = share of the invention's own price for each notch. */
   OPF.TUNES = {
-    power: { name: 'Power', step: 0.25, text: 'more fluster', price: [0.5, 0.85, 1.3] },
-    speed: { name: 'Speed', step: 0.2, text: 'faster', price: [0.5, 0.85, 1.3] },
-    reach: { name: 'Reach', step: 0.1, text: 'farther', price: [0.35, 0.6, 0.95] }
+    power: { name: 'Power', step: 0.2, text: 'more fluster', price: [0.55, 0.95, 1.5, 2.2, 3] },
+    speed: { name: 'Speed', step: 0.15, text: 'faster', price: [0.55, 0.95, 1.5, 2.2, 3] },
+    reach: { name: 'Reach', step: 0.07, text: 'farther', price: [0.35, 0.6, 0.95, 1.4, 1.9] }
   };
 
   /* Helpers you trigger yourself */

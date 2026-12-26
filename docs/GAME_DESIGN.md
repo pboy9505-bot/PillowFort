@@ -15,6 +15,8 @@ Clever kids beat silly grown-ups with things from around the house. Nobody is ev
 ## Story
 A blizzard, a sleeping grandpa, and the town's Toy Drive in the attic. The gang fails at each door and tries the next, so the kids fall back room by room to the fort. In the end Mortimer gets invited in, and the gang delivers the presents.
 
+**Chapter 2.** Mortimer goes straight for one happy week. Then his mother arrives to take the gang back: Big Drip in the basement, Baron von Slush in the backyard, and Mother Fumblewick herself at the Toy Shop. She ends up mending the pillows.
+
 ## How a battle works
 Burglars walk the path. If one arrives, it steals pillows; at zero pillows the fort falls. Gears come from flustered burglars, cleared waves and calling waves early.
 
@@ -29,13 +31,15 @@ Each burglar asks a different question:
 | Potted Plant | Hidden until close | Night-Light |
 | Balloonist | Floats over goo and ducks | Socks, Marshmallows |
 | Coach | Speeds up friends | Aim at him early |
+| Tunnel Tim | Digs under inventions for a moment | Goo, or cover the whole path |
+| Bubble Wrap Bob | Each hit only pops one bubble | Popcorn, sock gatling |
 | Just One Tall Man | Splits into 3 raccoons | Splash behind him |
 
 ## Rewards
-90% of pillows kept is 3 stars, half is 2, any win is 1. A Midnight win adds a moon worth 1 star. That makes 20 stars in all, and the workbench costs 36 to fill, so players choose what to improve and can swap any time.
+90% of pillows kept is 3 stars, half is 2, any win is 1. A Midnight win adds a moon worth 1 star. That makes 32 stars in all, and the workbench costs 36 to fill, so players choose what to improve and can swap any time.
 
 ## Upgrades
-An invention climbs 3 levels, then takes one of two final forms. Separately, at any time, Power (+25%), Speed (+20%) and Reach (+10%) can each be raised three notches. Prices are in `js/data/towers.js`.
+An invention climbs 3 levels, then takes one of two final forms. Separately, at any time, Power (+20%), Speed (+15%) and Reach (+7%) can each be raised five notches. Prices are in `js/data/towers.js`.
 
 ## Look
 Toy figures in a dollhouse at night: warm lamps against cold blue snow, rounded shapes, soft shadows. The 3D models are built by code in `js/art3d`. The original flat drawings in `js/art` are the backup for devices without 3D. On upright phones the room itself turns sideways so the board fills the screen.

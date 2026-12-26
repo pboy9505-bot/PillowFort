@@ -4,12 +4,12 @@ A free tower defense game that runs in any web browser. Two kids, one dog, a sno
 
 ![Operation: Pillow Fort](assets/cover.png)
 
-* 5 rooms and 58 waves, all in 3D, each room ending in its own boss
-* 8 kid inventions, each with 3 levels, 2 final forms, and separate Power, Speed and Reach upgrades
-* 14 different burglars. Nobody gets hurt; they get flustered and run home
+* 8 rooms in 2 chapters and 119 waves, all in 3D, each room ending in its own boss
+* 12 kid inventions, each with 3 levels, 2 final forms and its own upgrade dials
+* 19 different burglars. Nobody gets hurt; they get flustered and run home
 * 3 helpers, 3 difficulties, star rewards, permanent upgrades and an endless Sleepover mode
 * 12 original songs, 3 sound effect styles and a jukebox
-* 29 achievements, including a few secrets
+* 34 achievements, including a few secrets
 * A short picture-book story and a guided tutorial
 * Plays on phones (upright or sideways), tablets and computers
 

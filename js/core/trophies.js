@@ -11,16 +11,16 @@
   }
   const T = OPF.Trophies = {
     now, got: a => !!S.d.ach[a.id], total: LIST.length, count: () => LIST.filter(a => S.d.ach[a.id]).length,
-    add(k, n) { S.d.stats[k] = (S.d.stats[k] || 0) + (n || 1); dirty++; T.look(); if (dirty > 25) T.save(); }, save() { if (dirty) { dirty = 0; S.put(); } },
+    add(k, n) { S.d.stats[k] = (S.d.stats[k] || 0) + (n || 1); dirty++; T.look(k); if (dirty > 60) T.save(); }, save() { if (dirty) { dirty = 0; S.put(); } },
     best(k, n) { k = 'best_' + k; if (n > (S.d.stats[k] || 0)) { S.d.stats[k] = n; dirty++; T.look(); } },
-    look() { for (const a of LIST) if (!S.d.ach[a.id]) { const n = now(a); if (n !== null ? n >= a.goal : a.on === 'any' && a.check(S.d)) award(a); } },
+    look(k) { for (const a of LIST) if (!S.d.ach[a.id] && (!k || a.stat === k)) { const n = now(a); if (n !== null ? n >= a.goal : a.on === 'any' && a.check(S.d)) award(a); } },
     /* facts about the room being played right now */
     facts(G) { return { towers: G.towers, diff: G.diffKey, pillows: G.pillows, max: G.maxPillows, used: G.used || {}, built: G.built || 0, helped: !!G.helped }; },
     test(on, G) { const r = T.facts(G); for (const a of LIST) if (a.on === on && !S.d.ach[a.id] && a.check(r)) award(a); },
     on(e, G) {
       switch (e.k) {
         case 'ko': T.add('ko'); if (e.e.type === 'raccoon') T.add('coon'); if (e.e.D.boss && e.e.last === 'tickle') T.add('bossTickle'); break;
-        case 'early': T.add('early'); break; case 'spook': T.add('dog'); break; case 'bump': T.add('duck'); break; case 'trap': T.add('bubble'); break;
+        case 'early': T.add('early'); break; case 'spook': T.add('dog'); break; case 'bump': T.add('duck'); break; case 'trap': T.add('bubble'); break; case 'ice': T.add('ice'); break; case 'kernel': T.add('corn'); break; case 'coins': T.add('pig', e.v); break; case 'zip': T.add('plane'); break;
         case 'dog': case 'cocoa': G.helped = true; break; case 'flump': G.helped = true; T.best('flump', e.n || 0); break;
         case 'build': G.built = (G.built || 0) + 1; G.used = G.used || {}; G.towers.forEach(t => { G.used[t.type] = 1; }); T.test('build', G); break;
         case 'upgrade': G.towers.forEach(t => { if (t.branch && !t.counted) { t.counted = 1; S.d.forms[t.type + t.branch] = 1; T.add('forms'); } }); T.test('build', G); break;

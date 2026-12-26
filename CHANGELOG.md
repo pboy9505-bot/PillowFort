@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.0.0 (December 26, 2026)
+**Bigger maps, a second chapter and more inventions.**
+* The first five rooms rebuilt larger, with paths up to twice as long, extra twists and more waves
+* Chapter 2, "Mother Knows Best": The Basement (one giant spiral), The Backyard (three ways in) and The Toy Shop (20 waves, two ways in), with new story scenes
+* Four new inventions: Popcorn Popper, Snow Machine, Piggy Bank and Paper Airplane Launcher. Each has 3 levels and 2 final forms
+* Power, Speed and Reach now go to five notches on every invention (Piggy Bank uses Power only). Later notches cost more
+* New burglars: Tunnel Tim and Bubble Wrap Bob. New bosses: Big Drip, Baron von Slush and Mother Fumblewick
+* Pinch or scroll to zoom, drag to look around
+* Five new trophies (34 in all). Existing saves, stars and trophies carry over
+
 ## 2.2.0 (December 26, 2026)
 * 12 original songs. Each room has its own, bosses and the final showdown have theirs, plus menu and ending music
 * Jukebox (in Settings, also from pause): pick one song, shuffle, or keep each room's own

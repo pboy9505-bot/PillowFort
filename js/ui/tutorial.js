@@ -2,21 +2,21 @@
    Each step can point at something, freeze the game, and wait for one action. */
 (function (OPF) {
   const UI = OPF.UI, $ = UI.$, spot = $('#spot'); let P, i, step;
-  const cell = (c, r) => () => P.view.cellRect(c, r), node = s => () => { const e = $(s); return e && e.getBoundingClientRect(); };
+  const cell = (c, r) => () => P.view.cellRect(c, r), spotCell = () => P.view.cellRect(...P.G.level.tut), node = s => () => { const e = $(s); return e && e.getBoundingClientRect(); };
   const STEPS = [
     { say: 'Welcome to basic training! Burglars sneak in over here and follow the path.', at: cell(0, 2), tap: true, hold: true },
-    { say: 'They are after our pillow fort. Every burglar who gets there steals pillows.', at: () => { const a = P.view.cellRect(12, 4), b = P.view.cellRect(12, 5); return { left: Math.min(a.left, b.left) - 6, top: Math.min(a.top, b.top) - 6, width: Math.max(a.left, b.left) + a.width - Math.min(a.left, b.left) + 12, height: Math.max(a.top, b.top) + a.height - Math.min(a.top, b.top) + 12 }; }, tap: true, hold: true },
+    { say: 'They are after our pillow fort. Every burglar who gets there steals pillows.', at: () => { const f = P.G.level.fort, a = P.view.cellRect(f[0], f[1] - 1), b = P.view.cellRect(f[0], f[1]); return { left: Math.min(a.left, b.left) - 6, top: Math.min(a.top, b.top) - 6, width: Math.max(a.left, b.left) + a.width - Math.min(a.left, b.left) + 12, height: Math.max(a.top, b.top) + a.height - Math.min(a.top, b.top) + 12 }; }, tap: true, hold: true },
     { say: 'This counts our pillows. If it hits zero, the fort falls!', at: node('#hud-pillows'), tap: true, hold: true },
     { say: 'Gears pay for inventions. We start with a few.', at: node('#hud-gears'), tap: true, hold: true },
     { say: 'Let\'s build one. Tap the Sock Slinger.', at: node('[data-t=sock]'), wait: 'choose', ok: { card: d => d === 'sock' }, hold: true },
-    { say: 'Now tap the glowing square. Corners are the best spots, because burglars walk past twice.', at: cell(4, 4), only: [4, 4], wait: 'build', ok: { place: d => d[0] === 4 && d[1] === 4, card: d => d === 'sock' }, hold: true, redo: 4 },
+    { say: 'Now tap the glowing square. Corners are the best spots, because burglars walk past twice.', at: spotCell, only: OPF.LEVELS[0].tut, wait: 'build', ok: { place: d => d[0] === OPF.LEVELS[0].tut[0] && d[1] === OPF.LEVELS[0].tut[1], card: d => d === 'sock' }, hold: true, redo: 4 },
     { say: 'Perfect! Now tap Start to let the first wave in.', at: node('#b-go'), wait: 'wave', ok: { wave: () => true } },
     { say: 'Look at it go! Burglars never get hurt. They just get so flustered that they run home.', wait: 'ev:ko', ok: {} },
     { say: 'Every burglar we fluster drops gears. Keep it up!', wait: 'ev:clear', ok: {} },
-    { say: 'Wave cleared! We have enough gears to improve that Slinger. Tap it.', at: cell(4, 4), wait: 'select', ok: { select: () => true } },
+    { say: 'Wave cleared! We have enough gears to improve that Slinger. Tap it.', at: spotCell, wait: 'select', ok: { select: () => true } },
     { say: 'Tap Upgrade to make it stronger and faster.', at: node('.up'), wait: 'up', ok: { up: () => true } },
     { say: 'Power, Speed and Reach can be raised separately, any time. Mix them to suit the spot!', at: node('.tunes'), tap: true, hold: true },
-    { say: 'Two more things. This button speeds the game up when things are quiet.', at: node('#b-speed'), tap: true, hold: true, enter: () => { const x = $('#info .x'); step = null; if (x) x.click(); } },
+    { say: 'Two more things. This button speeds the game up when things are quiet. You can also pinch or scroll to zoom in on the map.', at: node('#b-speed'), tap: true, hold: true, enter: () => { const x = $('#info .x'); step = null; if (x) x.click(); } },
     { say: 'The next wave is bigger. Start it when you are ready!', at: node('#b-go'), wait: 'wave', ok: { wave: () => true, card: () => true, place: () => true, select: () => true, up: () => true, close: () => true, sell: () => false } },
     { say: 'Keep defending. Build more if you have the gears!', wait: 'crowd', ok: { card: () => true, place: () => true, select: () => true, up: () => true, close: () => true } },
     { say: 'It\'s getting crowded! Tap Pillow Drop.', at: node('[data-a=pillow]'), wait: 'aim', ok: { help: d => d === 'pillow' }, hold: true, enter: () => { step = null; const x = $('#info .x'); if (x) x.click(); } },

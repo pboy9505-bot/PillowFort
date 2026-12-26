@@ -6,10 +6,10 @@ const OPF = window.OPF;
 function play(li, diff, o = {}) {
   const g = new OPF.Game(li, { diff, perks: o.perks, endless: o.endless });
   const cover = (c, r, R) => { let n = 0; g.routes.forEach(rt => { for (let d = 0.5; d < rt.len; d += 0.25) { const p = rt.at(d); if (Math.hypot(p.x - c - 0.5, p.y - r - 0.5) <= R) n++; } }); return n; };
-  const spots = {}; const best = type => { const R = OPF.TOWERS[type].levels[0].range; let b = null, bs = -1; for (let r = 0; r < 8; r++) for (let c = 0; c < 14; c++) if (g.canBuild(c, r)) { let s = type === 'lamp' ? g.towers.filter(t => Math.hypot(t.c - c, t.r - r) <= R).length : cover(c, r, R); if (s > bs) { bs = s; b = [c, r]; } } return b; };
-  const plan = ['sock', 'sock', 'mallow', 'sock', 'goo', 'mallow', 'tickle', 'lamp', 'boom', 'bubble', 'tickle', 'duck', 'mallow', 'boom', 'sock', 'tickle', 'boom', 'mallow'].filter(k => g.unlocked(k)).filter(k => !o.only || o.only.includes(k));
+  const spots = {}; const best = type => { const R = OPF.TOWERS[type].levels[0].range; let b = null, bs = -1e9; for (let r = 0; r < OPF.ROWS; r++) for (let c = 0; c < OPF.COLS; c++) if (g.canBuild(c, r)) { let s = type === 'bank' ? -cover(c, r, 1.5) - (c + r) * 0.001 : type === 'lamp' ? g.towers.filter(t => Math.hypot(t.c - c, t.r - r) <= R).length : cover(c, r, R); if (s > bs) { bs = s; b = [c, r]; } } return b; };
+  const plan = o.plan || ['sock', 'sock', 'mallow', 'bank', 'corn', 'goo', 'mallow', 'tickle', 'snow', 'lamp', 'boom', 'plane', 'bubble', 'tickle', 'corn', 'duck', 'mallow', 'boom', 'plane', 'tickle', 'boom', 'mallow'].filter(k => g.unlocked(k)).filter(k => !o.only || o.only.includes(k));
   let i = 0, dt = 1 / 30, log = [], think = 0, tn = false;
-  const cap = o.endless ? 3600 * 2 : 1500;
+  const cap = o.endless ? 7200 : 3000;
   while (!g.over && g.t < cap) {
     if (!o.idle && (think -= dt) <= 0) {
       think = o.lazy || 0.5;
@@ -27,10 +27,10 @@ function play(li, diff, o = {}) {
   return { res: g.over || 'timeout', pillows: g.pillows, wave: g.wave, stars: g.stars(), t: Math.round(g.t), gears: g.gears, towers: g.towers.length, log: log.join(','), dealt: g.towers.reduce((m, t) => (m[t.type] = (m[t.type] || 0) + Math.round(t.dealt), m), {}) };
 }
 if (require.main === module) {
-  for (const d of ['cozy', 'classic', 'midnight']) for (let l = 0; l < 5; l++) { const r = play(l, d); console.log(d.padEnd(9), l + 1, r.res, 'pillows', r.pillows, 'wave', r.wave, r.t + 's', 'left', r.gears, 'n', r.towers, '|', r.log, JSON.stringify(r.dealt)); }
-  for (let l = 0; l < 5; l++) { const r = play(l, 'classic', { lazy: 8, noHelp: true }); console.log('slow player', l + 1, r.res, r.pillows, 'wave', r.wave); }
-  for (let l = 0; l < 5; l++) { const r = play(l, 'classic', { max: 3, noUp: true }); console.log('3 gadgets, no upgrades', l + 1, r.res, r.pillows, 'wave', r.wave); }
-  for (let l = 0; l < 5; l++) { const r = play(l, 'cozy', { idle: true }); console.log('no towers', l + 1, r.res, 'wave', r.wave); }
+  for (const d of ['cozy', 'classic', 'midnight']) for (let l = 0; l < OPF.LEVELS.length; l++) { const r = play(l, d); console.log(d.padEnd(9), l + 1, r.res, 'pillows', r.pillows, 'wave', r.wave, r.t + 's', 'left', r.gears, 'n', r.towers, '|', r.log, JSON.stringify(r.dealt)); }
+  for (let l = 0; l < OPF.LEVELS.length; l++) { const r = play(l, 'classic', { lazy: 8, noHelp: true }); console.log('slow player', l + 1, r.res, r.pillows, 'wave', r.wave); }
+  for (let l = 0; l < OPF.LEVELS.length; l++) { const r = play(l, 'classic', { max: 3, noUp: true }); console.log('3 gadgets, no upgrades', l + 1, r.res, r.pillows, 'wave', r.wave); }
+  for (let l = 0; l < OPF.LEVELS.length; l++) { const r = play(l, 'cozy', { idle: true }); console.log('no towers', l + 1, r.res, 'wave', r.wave); }
   const e = play(2, 'classic', { endless: true }); console.log('sleepover kitchen reached wave', e.wave, e.res);
 }
 module.exports = { play, OPF };

@@ -19,7 +19,19 @@
       { before: [['bossWheels', 'Step aside, amateurs. I once parked in a single try.'], ['june', 'We left a cardboard road out from last weekend. They\'ll follow it. Burglars love a road.'], ['theo', 'I made goo! I don\'t remember what\'s in it!']], after: [['bossWheels', 'My kart is full of slime. My heart is full of shame.'], ['june', 'Do you smell cookies? Somebody is in the kitchen.']] },
       { before: [['bossChef', 'Tonight\'s special is everything you own, lightly packed in a sack.'], ['theo', 'That ficus just blinked at me.'], ['june', 'Night-Lights, then. And if he throws dough at our inventions, give them a few seconds to shake it off.']], after: [['bossChef', 'Two stars. Too much tickling. The marshmallow, however, was divine.'], ['june', 'They\'re heading for the living room, and Grandpa is still asleep in there!']] },
       { before: [['bossMagic', 'Behold! I shall make this family\'s belongings... disappear!'], ['june', 'Two ways in this time. Build where the rugs meet.'], ['theo', 'And shhh. Grandpa.']], after: [['bossMagic', 'For my final trick, I will vanish. Through this door. On foot.'], ['june', 'That only leaves the attic. This is it, Theo. The real fort.']] },
-      { before: [['mort', 'Children! I have come for the toys, and I have brought the Grab-O-Tron 3000. It has claws. It cost me the van\'s heater.'], ['theo', 'We have ducks.'], ['june', 'Everything we\'ve got, everywhere we can put it. For the Toy Drive!']], after: [] }
+      { before: [['mort', 'Children! I have come for the toys, and I have brought the Grab-O-Tron 3000. It has claws. It cost me the van\'s heater.'], ['theo', 'We have ducks.'], ['june', 'Everything we\'ve got, everywhere we can put it. For the Toy Drive!']], after: [] },
+      { before: [['bossDrip', 'Mother Fumblewick sent me. There is a draft in this basement, and it is about to get a leak.'], ['theo', 'He is wearing a bucket.'], ['june', 'He\'s wearing it well. Watch the floor, some of these burglars dig!']], after: [['bossDrip', 'I have been flushed. Professionally.'], ['theo', 'June, somebody is sledding in our yard. Backwards.']] },
+      { before: [['bossSled', 'I am Baron von Slush! Champion of the driveway, three winters running!'], ['mort', 'Mother always liked him best.'], ['june', 'Three ways in. Hold the middle, and nobody touches the treehouse.']], after: [['bossSled', 'The hill was steeper than advertised.'], ['mort', 'Children, I must warn you. If the Baron has failed, she will come herself. She will go straight for the Toy Shop.']] },
+      { before: [['bossMum', 'Mortimer Aloysius Fumblewick! You put down that cocoa and come home this instant. We are burglars, dear, not DELIVERY people.'], ['mort', 'Hello, Mother.'], ['june', 'Everybody ready? This is the biggest fort we have ever built. Hold the Toy Shop!']], after: [] }
+    ],
+    chapter2: [
+      { scene: 'morning', text: 'For one whole week the Fumblewick Gang were heroes. They delivered toys. They shoveled walks. Mortimer got a library card. It was the happiest week of his life.' },
+      { scene: 'scooter', text: 'Then a scooter hummed out of the dark with a basket full of yarn. Mother Fumblewick had read about it in the newspaper. "Honest work," she said, the way you might say "wet socks."' },
+      { scene: 'ready', text: 'June unrolled a fresh blueprint. It was a much bigger blueprint. "She wants her gang back," she said. "Too bad. They\'re in our fort now."' }
+    ],
+    ending2: [
+      { scene: 'tea', text: 'Mother Fumblewick\'s scooter ran out of battery beside the biggest pillow fort in Maplewick. It was very quiet. "Well," she said at last. "Who did the stitching on these?" Theo raised his hand.' },
+      { scene: 'friends', text: 'By suppertime she had fixed four pillows, knitted Biscuit a sweater, and told everyone to sit up straight. "You might have called, Mortimer," she said. He passed her the cocoa. "You might have knocked, Mother."' }
     ]
   };
 })(window.OPF = window.OPF || {});
