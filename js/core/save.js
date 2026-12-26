@@ -2,7 +2,7 @@
    no (private mode, for example) the game still works, it just forgets. */
 (function (OPF) {
   const KEY = 'operation-pillow-fort-save';
-  const fresh = () => ({ v: 1, levels: {}, perks: {}, seen: {}, best: {}, intro: false, tut: false, ended: false, diff: 'classic', music: 0.6, sfx: 0.8, auto: false, shake: true });
+  const fresh = () => ({ v: 1, levels: {}, perks: {}, seen: {}, best: {}, intro: false, tut: false, ended: false, diff: 'classic', music: 0.6, sfx: 0.8, auto: false, shake: true, lite: false });
   let data = fresh();
   try { const raw = JSON.parse(localStorage.getItem(KEY)); if (raw && raw.v === 1) data = Object.assign(fresh(), raw); } catch (e) { /* start fresh */ }
   OPF.Save = {

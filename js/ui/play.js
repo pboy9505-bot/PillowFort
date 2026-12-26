@@ -1,6 +1,6 @@
 /* PLAY: connects taps and buttons to the rules while a room is being defended. */
 (function (OPF) {
-  const UI = OPF.UI, { $, img } = UI, S = OPF.Save, A = OPF.Audio, cv = $('#board'), view = new OPF.View(cv);
+  const UI = OPF.UI, { $, img } = UI, S = OPF.Save, A = OPF.Audio, cv = $('#board'), view = OPF.View3 ? new OPF.View3(cv) : new OPF.View(cv); if (view.is3d) $('#game').classList.add('is3d');
   const el = { cards: $('#cards'), help: $('#helpers'), go: $('#b-go'), info: $('#info'), hint: $('#hint'), ban: $('#banner'), boss: $('#boss'), news: $('#news'), pil: $('#hud-pillows'), gear: $('#hud-gears'), wave: $('#hud-wave'), speed: $('#b-speed'), pause: $('#b-pause') };
   el.pil.querySelector('img').src = OPF.icon('pillow'); el.gear.querySelector('img').src = OPF.icon('gear'); el.pause.querySelector('img').src = OPF.icon('pause');
   const Play = OPF.Play = { view, on: false, paused: false, speed: 1, G: null }; let G, build = null, drag = null, last = {}, acc = 0, autoT = 0, held = false;
@@ -8,13 +8,13 @@
   const note = b => { if (OPF.Tutorial.on) b = ''; el.hint.innerHTML = b || ''; el.hint.classList.toggle('on', !!b); };
 
   Play.start = (i, diff, endless) => {
-    G = Play.G = new OPF.Game(i, { diff, endless, perks: S.d.perks, unlock: Math.max(i, S.reach()) }); view.set(G); Play.on = true; Play.paused = false; Play.speed = 1; acc = 0; last = {}; build = null; view.placing = false; view.aim = null; view.only = null; held = true; autoT = 0;
+    G = Play.G = new OPF.Game(i, { diff, endless, perks: S.d.perks, unlock: Math.max(i, S.reach()) }); view.set(G); if (view.is3d) { OPF.Stage3.clear(); $('#stage').prepend(OPF.GL.cv); } Play.on = true; Play.paused = false; Play.speed = 1; acc = 0; last = {}; build = null; view.placing = false; view.aim = null; view.only = null; held = true; autoT = 0;
     $('#menus').hidden = true; $('#menus').innerHTML = ''; $('#game').hidden = false; UI.scene = null; UI.closeModal(); UI.hush(); el.news.innerHTML = ''; el.boss.className = ''; el.speed.textContent = '1x'; el.speed.className = 'btn sq'; note(''); pick(null); cards(); Play.fit(); A.music('battle'); Play.tick(0);
     const tut = i === 0 && !S.d.tut && !endless, before = endless ? [['theo', 'Sleepover mode! They keep coming until the pillows run out. Can we beat our record?']] : OPF.STORY.levels[i].before;
     UI.talk(before, () => { held = false; if (tut) OPF.Tutorial.begin(Play); });
   };
-  Play.stop = () => { Play.on = false; G = Play.G = null; OPF.Tutorial.end(); $('#game').hidden = true; UI.hush(); };
-  Play.fit = () => { if (!Play.on) return; const s = $('#stage'), w = s.clientWidth - 8, h = s.clientHeight - 8; if (w > 20 && h > 20) view.resize(w, h); };
+  Play.stop = () => { if (view.is3d) view.drop(); Play.on = false; G = Play.G = null; OPF.Tutorial.end(); $('#game').hidden = true; UI.hush(); };
+  Play.fit = () => { if (!Play.on) return; const s = $('#stage'), e = view.is3d ? 0 : 8, w = s.clientWidth - e, h = s.clientHeight - e; if (w > 20 && h > 20) view.resize(w, h); };
 
   function cards() {
     el.cards.innerHTML = OPF.TOWER_ORDER.map((k, i) => { const t = OPF.TOWERS[k], o = G.unlocked(k); return o ? `<button class="tw" data-t="${k}" aria-label="${t.name}, ${t.levels[0].cost} gears"><div class="im" style="background-image:url(${OPF.towerPic(k, 1)})"></div><span>${t.short}</span><b>${img('gear')}${t.levels[0].cost}</b></button>` : `<button class="tw lock" data-l="${k}" aria-label="Locked"><div class="im" style="background-image:url(${OPF.icon('lock')})"></div><span>Room ${t.unlock + 1}</span></button>`; }).join('');
@@ -47,7 +47,8 @@
   /* the panel for an invention you already built */
   const MODES = { first: 'First', last: 'Last', strong: 'Strongest', near: 'Closest' };
   function pick(t) { view.sel = t; if (!t) { el.info.hidden = true; el.info.innerHTML = ''; return; } panel(); }
-  function statline(s, n, type) {
+  function statline(s, n, type, t) {
+    const q = (o, k, v) => o && o[k] !== undefined ? { [k]: o[k] * G.tuned(t, v) } : {}, tune = o => o && Object.assign({}, o, q(o, 'dmg', 'power'), q(o, 'rate', 'speed'), q(o, 'range', 'reach'), q(o, 'buffD', 'power'), q(o, 'buffR', 'speed')); s = tune(s); n = tune(n);
     const f = [], add = (l, a, b, d) => { if (a !== undefined) f.push(`<span>${l} ${(+a).toFixed(d || 0)}${b !== undefined && Math.abs(b - a) > 0.001 ? ` <s>&rarr; ${(+b).toFixed(d || 0)}</s>` : ''}</span>`); }; n = n || {};
     if (type === 'lamp') { add('Power boost %', s.buffD * 100, n.buffD && n.buffD * 100); add('Speed boost %', s.buffR * 100, n.buffR && n.buffR * 100); } else { add('Fluster', s.dmg, n.dmg); add('Speed', s.rate, n.rate, 1); } add('Reach', s.range, n.range, 1); if (s.slow && type === 'goo') add('Slow %', s.slow * 100, n.slow && n.slow * 100); if (s.hold) add('Hold', s.hold, n.hold, 1); if (s.bumps) add('Bonks', s.bumps, n.bumps); return f.join('');
   }
@@ -55,8 +56,8 @@
     const t = view.sel, d = OPF.TOWERS[t.type], s = G.stats(t), nx = t.lv < 3 ? d.levels[t.lv] : null, name = t.branch ? d[t.branch].name : d.name; let ups = '';
     const up = (label, text, cost, br) => `<button class="up" data-do="up" data-b="${br || ''}" data-c="${cost}" ${G.gears < cost ? 'disabled' : ''}><b>${label}<span>${img('gear')}${cost}</span></b>${text}</button>`;
     if (nx) ups = up('Upgrade', `To level ${t.lv + 1}`, G.upCost(t)); else if (!t.branch) ups = up(d.A.name, d.A.text, G.upCost(t, 'A'), 'A') + up(d.B.name, d.B.text, G.upCost(t, 'B'), 'B');
-    el.info.innerHTML = `<button class="x" data-do="x" aria-label="Close">&times;</button><h3>${name}</h3><div class="blurb soft">${t.branch ? d[t.branch].text : d.blurb}</div><div class="stats">${statline(s, nx, t.type)}${t.type === 'lamp' ? '' : `<span class="soft">Total fluster ${Math.round(t.dealt)}</span>`}</div>${ups ? `<div class="ups">${ups}</div>` : '<b>Fully upgraded!</b>'}<div class="minis">${['lamp', 'boom', 'duck'].includes(t.type) ? '' : `<button class="btn alt" data-do="mode">Aim: ${MODES[t.mode]}</button>`}<button class="btn red" data-do="sell">Sell +${G.sellValue(t)}</button></div>`; el.info.hidden = false;
-    UI.wire(el.info, { x: () => { if (allow('close')) pick(null); }, up: b => { if (!allow('up')) return; if (G.upgrade(t, b.dataset.b || null)) { panel(); OPF.Tutorial.did('up'); } }, mode: () => { const k = Object.keys(MODES); t.mode = k[(k.indexOf(t.mode) + 1) % 4]; panel(); }, sell: () => { if (!allow('sell')) return; G.sell(t); pick(null); } });
+    el.info.innerHTML = `<button class="x" data-do="x" aria-label="Close">&times;</button><h3>${name}</h3><div class="blurb soft">${t.branch ? d[t.branch].text : d.blurb}</div><div class="stats">${statline(s, nx, t.type, t)}${t.type === 'lamp' ? '' : `<span class="soft">Total fluster ${Math.round(t.dealt)}</span>`}</div>${ups ? `<div class="ups">${ups}</div>` : '<b>Fully upgraded!</b>'}<div class="tunes">${Object.entries(OPF.TUNES).map(([k, u]) => { const c = G.tuneCost(t, k), n = t.tune[k]; return `<button class="tune" data-do="tune" data-k="${k}" data-c="${c === null ? 1e9 : c}" ${c === null || G.gears < c ? 'disabled' : ''} aria-label="${u.name}, ${u.text}, notch ${n} of 3"><b>${u.name}</b><i>${[0, 1, 2].map(j => `<u class="${j < n ? 'on' : ''}"></u>`).join('')}</i><span>${c === null ? 'Max' : img('gear') + c}</span></button>`; }).join('')}</div><div class="minis">${['lamp', 'boom', 'duck'].includes(t.type) ? '' : `<button class="btn alt" data-do="mode">Aim: ${MODES[t.mode]}</button>`}<button class="btn red" data-do="sell">Sell +${G.sellValue(t)}</button></div>`; el.info.hidden = false;
+    UI.wire(el.info, { x: () => { if (allow('close')) pick(null); }, up: b => { if (!allow('up')) return; if (G.upgrade(t, b.dataset.b || null)) { panel(); OPF.Tutorial.did('up'); } }, tune: b => { if (!allow('up')) return; if (G.tuneUp(t, b.dataset.k)) panel(); }, mode: () => { const k = Object.keys(MODES); t.mode = k[(k.indexOf(t.mode) + 1) % 4]; panel(); }, sell: () => { if (!allow('sell')) return; G.sell(t); pick(null); } });
   }
 
   /* ---------- taps on the board ---------- */
@@ -116,7 +117,7 @@
   const setText = (k, node, v) => { if (last[k] !== v) { last[k] = v; node.textContent = v; } };
   function hud() {
     setText('p', el.pil.querySelector('b'), G.pillows); setText('g', el.gear.querySelector('b'), G.gears); setText('w', el.wave.querySelector('b'), G.endless ? 'Wave ' + G.wave : `Wave ${G.wave}/${G.total}`);
-    if (last.gg !== G.gears) { last.gg = G.gears; el.cards.querySelectorAll('[data-t]').forEach(b => b.classList.toggle('poor', G.gears < OPF.TOWERS[b.dataset.t].levels[0].cost)); el.info.querySelectorAll('.up').forEach(b => { b.disabled = G.gears < +b.dataset.c; }); }
+    if (last.gg !== G.gears) { last.gg = G.gears; el.cards.querySelectorAll('[data-t]').forEach(b => b.classList.toggle('poor', G.gears < OPF.TOWERS[b.dataset.t].levels[0].cost)); el.info.querySelectorAll('.up, .tune').forEach(b => { b.disabled = G.gears < +b.dataset.c; }); }
     el.help.querySelectorAll('[data-a]').forEach(b => { const k = b.dataset.a, c = Math.ceil(G.cd[k]); if (last['h' + k] !== c) { last['h' + k] = c; b.querySelector('i').style.height = G.cd[k] / (OPF.ABILITIES[k].cd * (1 - 0.1 * G.pk('treats'))) * 100 + '%'; b.querySelector('em').textContent = c || ''; } b.classList.toggle('on', k === 'pillow' && !!view.aim); });
     const can = G.canCall(), done = !G.endless && G.wave >= G.total, idle = !G.enemies.length; const st = `${can}${done}${idle}${G.wave}`; if (last.go !== st) { last.go = st; el.go.disabled = !can; el.go.classList.toggle('pulse', can && idle); const n = can ? G.waveDef(G.wave + 1) : null; el.go.querySelector('span').textContent = can ? (G.wave ? (idle ? 'Next wave' : 'Call early') : 'Start!') : done ? 'Last wave!' : 'Here they come'; el.go.querySelector('small').textContent = n ? [...new Set(n.map(x => OPF.ENEMIES[x.type].name))].slice(0, 2).join(', ') + (new Set(n.map(x => x.type)).size > 2 ? ' +' : '') : 'Defend the fort'; }
     const B = G.enemies.filter(e => e.D.boss).sort((a, b) => b.max - a.max)[0]; el.boss.classList.toggle('on', !!B); if (B) { setText('b', el.boss.querySelector('b'), B.D.name); el.boss.querySelector('u').style.width = Math.max(0, B.hp / B.max * 100) + '%'; }

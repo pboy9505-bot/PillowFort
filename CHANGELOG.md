@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.0.0 (December 26, 2026)
+**Brand new graphics.** The whole game is now real 3D.
+* Rooms are lit dollhouse scenes with shadows, lamps, furniture and a snowy night outside
+* All 14 burglars, the kids, Biscuit and every invention rebuilt as 3D toy figures
+* New 3D title screen and story scenes, new button art, softer menus
+* Slow devices lower the detail by themselves. Settings has a "Simple graphics" switch that brings back the original drawings
+
+**Harder, with more choices** (from Phil's playtest)
+* Three gadgets with no upgrades can no longer win any room on Classic
+* Every invention has Power, Speed and Reach dials, three notches each, on top of its normal upgrades
+* Room 1 now has 10 waves, two new burglar types, four inventions (Goo Geyser and Bubble-O-Matic join) and Biscuit
+* Later inventions unlock one room sooner
+
 ## 1.0.0 (December 26, 2026)
 First complete version.
 * Rooms: Front Yard, Garage, Kitchen, Living Room, Attic

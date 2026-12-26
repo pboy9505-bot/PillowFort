@@ -8,14 +8,16 @@ function play(li, diff, o = {}) {
   const cover = (c, r, R) => { let n = 0; g.routes.forEach(rt => { for (let d = 0.5; d < rt.len; d += 0.25) { const p = rt.at(d); if (Math.hypot(p.x - c - 0.5, p.y - r - 0.5) <= R) n++; } }); return n; };
   const spots = {}; const best = type => { const R = OPF.TOWERS[type].levels[0].range; let b = null, bs = -1; for (let r = 0; r < 8; r++) for (let c = 0; c < 14; c++) if (g.canBuild(c, r)) { let s = type === 'lamp' ? g.towers.filter(t => Math.hypot(t.c - c, t.r - r) <= R).length : cover(c, r, R); if (s > bs) { bs = s; b = [c, r]; } } return b; };
   const plan = ['sock', 'sock', 'mallow', 'sock', 'goo', 'mallow', 'tickle', 'lamp', 'boom', 'bubble', 'tickle', 'duck', 'mallow', 'boom', 'sock', 'tickle', 'boom', 'mallow'].filter(k => g.unlocked(k)).filter(k => !o.only || o.only.includes(k));
-  let i = 0, dt = 1 / 30, log = [], think = 0;
+  let i = 0, dt = 1 / 30, log = [], think = 0, tn = false;
   const cap = o.endless ? 3600 * 2 : 1500;
   while (!g.over && g.t < cap) {
     if (!o.idle && (think -= dt) <= 0) {
       think = o.lazy || 0.5;
       const ups = g.towers.filter(t => !t.branch).sort((a, b) => a.lv - b.lv || b.dealt - a.dealt), low = ups[0];
       const want = plan[i % plan.length];
-      if (g.towers.length < 3 + g.wave * 0.8 || !low) { if (g.gears >= OPF.TOWERS[want].levels[0].cost) { const b = best(want); if (b) g.build(want, ...b); i++; } }
+      if ((o.max ? g.towers.length < o.max : g.towers.length < 3 + g.wave * 0.8 || !low)) { if (g.gears >= OPF.TOWERS[want].levels[0].cost) { const b = best(want); if (b) g.build(want, ...b); i++; } }
+      else if (o.noUp) { /* never upgrades */ }
+      else if (low && (tn = !tn) && g.towers.length > 2) { const t = g.towers.slice().sort((a, b) => b.dealt - a.dealt)[0], k = ['power', 'speed'].sort((a, b) => t.tune[a] - t.tune[b])[0], c = g.tuneCost(t, k); if (c && c <= g.gears) g.tuneUp(t, k); }
       else if (low) { const br = (low.id % 2) ? 'A' : 'B'; const c = g.upCost(low, br); if (c <= g.gears) g.upgrade(low, br); }
       if (!o.noHelp) { const lead = g.enemies.slice().sort((a, b) => g.togo(a) - g.togo(b))[0]; if (lead) { const tg = g.togo(lead); if (tg < 7) g.use('pillow', lead.x, lead.y); if (tg < 4) g.use('dog'); if (g.enemies.length > 8) g.use('cocoa'); } }
     }
@@ -27,6 +29,7 @@ function play(li, diff, o = {}) {
 if (require.main === module) {
   for (const d of ['cozy', 'classic', 'midnight']) for (let l = 0; l < 5; l++) { const r = play(l, d); console.log(d.padEnd(9), l + 1, r.res, 'pillows', r.pillows, 'wave', r.wave, r.t + 's', 'left', r.gears, 'n', r.towers, '|', r.log, JSON.stringify(r.dealt)); }
   for (let l = 0; l < 5; l++) { const r = play(l, 'classic', { lazy: 8, noHelp: true }); console.log('slow player', l + 1, r.res, r.pillows, 'wave', r.wave); }
+  for (let l = 0; l < 5; l++) { const r = play(l, 'classic', { max: 3, noUp: true }); console.log('3 gadgets, no upgrades', l + 1, r.res, r.pillows, 'wave', r.wave); }
   for (let l = 0; l < 5; l++) { const r = play(l, 'cozy', { idle: true }); console.log('no towers', l + 1, r.res, 'wave', r.wave); }
   const e = play(2, 'classic', { endless: true }); console.log('sleepover kitchen reached wave', e.wave, e.res);
 }

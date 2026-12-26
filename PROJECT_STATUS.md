@@ -1,6 +1,6 @@
 # Project status
 
-**Version 1.0.0** (December 26, 2026). Complete and playable from start to finish.
+**Version 2.0.0** (December 26, 2026). Complete and playable from start to finish.
 
 Read this file and `docs/GAME_DESIGN.md` before making a significant change.
 
@@ -15,11 +15,12 @@ Read this file and `docs/GAME_DESIGN.md` before making a significant change.
 * Upright phone, sideways phone, tablet and computer layouts
 
 ## How it was tested
-* A robot player (`tools/bot.js`) won all 5 rooms on Cozy and Classic with no permanent upgrades. On Midnight it won rooms 1 and 2 and lost 3 to 5, which are meant to need workbench upgrades and good timing.
+* A robot player (`tools/bot.js`) won all 5 rooms on Cozy and Classic with no permanent upgrades. On Midnight it won room 1, and rooms 2 to 4 once it had workbench upgrades. It has not yet beaten room 5 on Midnight.
+* A robot that builds only 3 gadgets and never upgrades loses every room on Classic.
 * The tutorial, every room's win screen, losing, saving, pausing, rotating the phone mid-battle and Sleepover mode were run in Chrome at phone and computer sizes.
 
 ## Known issues and limits
-* Not yet tried on a real iPhone or Android phone, or in Safari and Firefox.
+* The 3D version has not been measured on a real phone, or tried in Safari and Firefox. It lowers its own detail if a device is slow.
 * Progress is saved per browser. It does not follow a player to another device, and clearing browser data erases it.
 * Closing the page mid-battle loses that battle. Finished rooms are safe.
 * iPhones with the silent switch on may play no sound.
@@ -33,4 +34,5 @@ Read this file and `docs/GAME_DESIGN.md` before making a significant change.
 ## Rules for changes
 1. Raise the number in `js/version.js` and add an entry to `CHANGELOG.md`.
 2. After changing prices, power or waves, run `node tools/bot.js` and compare with the notes above.
-3. Never rename the save key in `js/core/save.js`, or players lose their progress.
+3. After changing a 3D model, run `tools/make_pictures.py` so the button art matches.
+4. Never rename the save key in `js/core/save.js`, or players lose their progress.

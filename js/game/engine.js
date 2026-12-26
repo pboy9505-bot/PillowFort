@@ -71,7 +71,10 @@
     /* ---------- building ---------- */
     unlocked(type) { return OPF.TOWERS[type].unlock <= this.unlock; }
     stats(t) { const d = OPF.TOWERS[t.type]; return t.branch ? d[t.branch] : d.levels[t.lv - 1]; }
-    range(t) { return this.stats(t).range * (1 + 0.04 * this.pk('scope')); }
+    tuned(t, k) { return 1 + OPF.TUNES[k].step * t.tune[k]; }
+    tuneCost(t, k) { const n = t.tune[k], p = OPF.TUNES[k].price; if (n >= p.length) return null; return Math.round(OPF.TOWERS[t.type].levels[0].cost * p[n] * (1 - 0.05 * this.pk('bargain'))); }
+    tuneUp(t, k) { const c = this.tuneCost(t, k); if (c === null || this.gears < c) return false; this.gears -= c; t.spent += c; t.tune[k]++; this.emit('upgrade', { x: t.x, y: t.y }); return true; }
+    range(t) { return this.stats(t).range * (1 + 0.04 * this.pk('scope')) * this.tuned(t, 'reach'); }
     upCost(t, br) {
       const d = OPF.TOWERS[t.type]; if (t.branch) return null;
       const s = t.lv < 3 ? d.levels[t.lv] : d[br]; if (!s) return null;
@@ -81,7 +84,7 @@
       const cost = OPF.TOWERS[type].levels[0].cost;
       if (this.over || !this.unlocked(type) || this.gears < cost || !this.canBuild(c, r)) return null;
       this.gears -= cost;
-      const t = { id: uid++, type, c, r, x: c + 0.5, y: r + 0.5, lv: 1, branch: null, cool: 0.2, mode: 'first', spent: cost, aim: 0, kick: 0, jam: 0, ramp: {}, targets: [], beat: 0, dealt: 0 };
+      const t = { id: uid++, type, c, r, x: c + 0.5, y: r + 0.5, lv: 1, branch: null, tune: { power: 0, speed: 0, reach: 0 }, cool: 0.2, mode: 'first', spent: cost, aim: 0, kick: 0, jam: 0, ramp: {}, targets: [], beat: 0, dealt: 0 };
       this.towers.push(t); this.emit('build', { x: t.x, y: t.y }); return t;
     }
     upgrade(t, br) {
@@ -202,7 +205,7 @@
       for (const t of this.towers) { t.bd = 0; t.br = 0; }
       for (const L of this.towers) if (L.type === 'lamp' && L.jam <= 0) {
         const s = this.stats(L), R = this.range(L);
-        for (const t of this.towers) if (t !== L && hyp(t.x - L.x, t.y - L.y) <= R) { t.bd = Math.max(t.bd, s.buffD); t.br = Math.max(t.br, s.buffR); }
+        for (const t of this.towers) if (t !== L && hyp(t.x - L.x, t.y - L.y) <= R) { t.bd = Math.max(t.bd, s.buffD * this.tuned(L, 'power')); t.br = Math.max(t.br, s.buffR * this.tuned(L, 'speed')); }
         for (const e of this.enemies) if (hyp(e.x - L.x, e.y - L.y) <= R) { e.seen = 0.5; if (s.slow) e.slow = Math.max(e.slow, s.slow); if (s.gold) { e.goldT = 0.5; e.goldV = s.gold; } }
       }
     }
@@ -254,7 +257,7 @@
         if (t.kick > 0) t.kick = Math.max(0, t.kick - dt * 4);
         if (t.jam > 0) { t.jam -= dt; t.targets = []; continue; }
         const s = this.stats(t), R = this.range(t); if (t.type === 'lamp') continue;
-        const D = s.dmg * boost * (1 + t.bd), hurry = (1 + t.br) * (this.cocoaT > 0 ? 1.6 : 1);
+        const D = s.dmg * boost * (1 + t.bd) * this.tuned(t, 'power'), hurry = (1 + t.br) * this.tuned(t, 'speed') * (this.cocoaT > 0 ? 1.6 : 1);
         if (t.type === 'tickle') {
           const L = this.pick(t, this.inRange(t, R)); const keep = [];
           const cur = t.targets.filter(e => L.includes(e)); for (const e of cur.concat(L)) if (!keep.includes(e) && keep.length < (s.multi || 1)) keep.push(e);

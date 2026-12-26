@@ -34,11 +34,14 @@ Each burglar asks a different question:
 ## Rewards
 90% of pillows kept is 3 stars, half is 2, any win is 1. A Midnight win adds a moon worth 1 star. That makes 20 stars in all, and the workbench costs 36 to fill, so players choose what to improve and can swap any time.
 
+## Upgrades
+An invention climbs 3 levels, then takes one of two final forms. Separately, at any time, Power (+25%), Speed (+20%) and Reach (+10%) can each be raised three notches. Prices are in `js/data/towers.js`.
+
 ## Look
-Thick indigo outlines, warm lamps against a cold night, cardboard, masking tape and blueprint paper. Everything is drawn by code in `js/art`. On upright phones the room itself turns sideways so the board fills the screen.
+Toy figures in a dollhouse at night: warm lamps against cold blue snow, rounded shapes, soft shadows. The 3D models are built by code in `js/art3d`. The original flat drawings in `js/art` are the backup for devices without 3D. On upright phones the room itself turns sideways so the board fills the screen.
 
 ## How the code is split
 * `js/data` words and numbers, safe to edit
 * `js/game/engine.js` the rules, with no drawing in it
-* `js/game/render.js` the drawing, which never changes the rules
+* `js/game/view3d.js` the 3D drawing, which never changes the rules (`render.js` is the flat backup)
 * `js/art` the artwork, `js/ui` menus and buttons, `js/core` saving and sound

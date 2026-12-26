@@ -28,7 +28,7 @@
       B: { name: 'Jumbo Mallow', text: 'One gigantic marshmallow. Sticky enough to slow a crowd.', cost: 320, dmg: 165, rate: 0.55, range: 3.4, splash: 1.45, slow: 0.4, slowT: 1.6 }
     },
     goo: {
-      name: 'Goo Geyser', short: 'Goo', unlock: 1,
+      name: 'Goo Geyser', short: 'Goo', unlock: 0,
       blurb: 'Squirts slime puddles on the floor. Burglars wade through slowly.',
       good: 'Slowing groups', weak: 'Raincoats, balloons',
       levels: [
@@ -39,7 +39,7 @@
       B: { name: 'Fizzy Goo', text: 'Puddles fizz and pop for lots of extra fluster.', cost: 260, dmg: 62, rate: 0.6, range: 2.7, slow: 0.5, pud: 0.95, dur: 4.4 }
     },
     bubble: {
-      name: 'Bubble-O-Matic', short: 'Bubble', unlock: 1,
+      name: 'Bubble-O-Matic', short: 'Bubble', unlock: 0,
       blurb: 'Traps a burglar in a big floating bubble until it pops.',
       good: 'Stopping one burglar', weak: 'Bosses pop out fast',
       levels: [
@@ -50,7 +50,7 @@
       B: { name: 'Soap Opera', text: 'Slippery bubbles: burglars take 50% more fluster while trapped.', cost: 260, dmg: 100, rate: 0.6, range: 2.7, hold: 2.1, vuln: 1.5 }
     },
     tickle: {
-      name: 'Tickle Bot', short: 'Tickle', unlock: 2,
+      name: 'Tickle Bot', short: 'Tickle', unlock: 1,
       blurb: 'A cookie-tin robot with a feather. The longer it tickles, the stronger it gets.',
       good: 'Padded burglars, bosses', weak: 'Short reach',
       levels: [
@@ -61,7 +61,7 @@
       B: { name: 'Giggle Overload', text: 'Tickles one burglar into total meltdown. Superb on bosses.', cost: 360, dmg: 95, range: 1.9, ramp: 5 }
     },
     lamp: {
-      name: 'Night-Light', short: 'Light', unlock: 2,
+      name: 'Night-Light', short: 'Light', unlock: 1,
       blurb: 'Reveals burglars in disguise and cheers on nearby inventions.',
       good: 'Boosting neighbors', weak: 'Does nothing alone',
       levels: [
@@ -72,7 +72,7 @@
       B: { name: 'Treasure Lamp', text: 'Bigger boost, and burglars drop 50% more gears in its glow.', cost: 260, range: 2.4, buffD: 0.45, buffR: 0.15, gold: 0.5 }
     },
     boom: {
-      name: 'Boom Box', short: 'Boom', unlock: 3,
+      name: 'Boom Box', short: 'Boom', unlock: 2,
       blurb: 'Every beat flusters all burglars nearby at once.',
       good: 'Busy corners', weak: 'Padded burglars',
       levels: [
@@ -83,7 +83,7 @@
       B: { name: 'Lullaby Mode', text: 'Sleepy tunes: burglars slow down and pads stop helping.', cost: 340, dmg: 78, rate: 1, range: 2.25, slow: 0.35, slowT: 1.3, pierce: true }
     },
     duck: {
-      name: 'Wind-Up Ducks', short: 'Ducks', unlock: 4,
+      name: 'Wind-Up Ducks', short: 'Ducks', unlock: 3,
       blurb: 'Waddling ducks march up the path and bonk whoever they meet.',
       good: 'Long straight paths', weak: 'Balloons fly over',
       levels: [
@@ -97,11 +97,20 @@
   OPF.TOWER_ORDER = ['sock', 'mallow', 'goo', 'bubble', 'tickle', 'lamp', 'boom', 'duck'];
   OPF.SELL = 0.75;
 
+  /* Tune-ups: every invention has three dials you can raise separately, at any
+     level, on top of its normal upgrades. step = bonus per notch (3 notches).
+     price = share of the invention's own price for notch 1, 2 and 3. */
+  OPF.TUNES = {
+    power: { name: 'Power', step: 0.25, text: 'more fluster', price: [0.5, 0.85, 1.3] },
+    speed: { name: 'Speed', step: 0.2, text: 'faster', price: [0.5, 0.85, 1.3] },
+    reach: { name: 'Reach', step: 0.1, text: 'farther', price: [0.35, 0.6, 0.95] }
+  };
+
   /* Helpers you trigger yourself */
   OPF.ABILITIES = {
     pillow: { name: 'Pillow Drop', unlock: 0, cd: 28, r: 1.25, target: true, text: 'Tap the floor to drop a mountain of pillows.' },
-    dog: { name: 'Biscuit!', unlock: 1, cd: 48, text: 'Biscuit the dog chases burglars back down the path.' },
-    cocoa: { name: 'Cocoa Break', unlock: 2, cd: 60, dur: 8, text: 'Every invention works 60% faster for 8 seconds.' }
+    dog: { name: 'Biscuit!', unlock: 0, cd: 48, text: 'Biscuit the dog chases burglars back down the path.' },
+    cocoa: { name: 'Cocoa Break', unlock: 1, cd: 60, dur: 8, text: 'Every invention works 60% faster for 8 seconds.' }
   };
 
   /* Workbench: permanent perks bought with stars */

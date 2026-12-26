@@ -16,7 +16,7 @@
     bossGus: { name: 'Big Gus', boss: 1, nerve: 640, speed: 0.42, gears: 80, steals: 6, pad: 3, note: 'The muscle. Mostly here for the leftovers.' },
     bossWheels: { name: 'Wheels McSkid', boss: 1, nerve: 1450, speed: 0.6, gears: 120, steals: 8, dash: 6, note: 'The getaway driver. Floors it every few seconds.' },
     bossChef: { name: 'Chef Swipe', boss: 1, nerve: 2500, speed: 0.45, gears: 150, steals: 8, throwT: 5.5, throwK: 'dough', note: 'Lobs sticky dough that jams your inventions.' },
-    bossMagic: { name: 'The Great Fumblini', boss: 1, nerve: 3600, speed: 0.48, gears: 180, steals: 10, warp: 7, hideAfter: 1.6, note: 'Poof! He vanishes and pops up farther along.' },
+    bossMagic: { name: 'The Great Fumblini', boss: 1, nerve: 3300, speed: 0.48, gears: 180, steals: 10, warp: 7, hideAfter: 1.6, note: 'Poof! He vanishes and pops up farther along.' },
     bossMort: { name: 'Mortimer Fumblewick', boss: 2, nerve: 6400, speed: 0.36, gears: 300, steals: 20, throwT: 7, throwK: 'claw', phases: [0.66, 0.33], note: 'The mastermind, driving the Grab-O-Tron 3000.' }
   };
   OPF.ENEMY_ORDER = ['tip', 'scoot', 'gus', 'rain', 'plant', 'balloon', 'coach', 'coat', 'raccoon', 'bossGus', 'bossWheels', 'bossChef', 'bossMagic', 'bossMort'];

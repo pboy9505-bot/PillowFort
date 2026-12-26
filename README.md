@@ -4,8 +4,8 @@ A free tower defense game that runs in any web browser. Two kids, one dog, a sno
 
 ![Operation: Pillow Fort](assets/cover.png)
 
-* 5 rooms and 56 waves, each room ending in its own boss
-* 8 kid inventions, each with 3 levels and 2 final forms
+* 5 rooms and 58 waves, all in 3D, each room ending in its own boss
+* 8 kid inventions, each with 3 levels, 2 final forms, and separate Power, Speed and Reach upgrades
 * 14 different burglars. Nobody gets hurt; they get flustered and run home
 * 3 helpers, 3 difficulties, star rewards, permanent upgrades and an endless Sleepover mode
 * A short picture-book story and a guided tutorial
@@ -33,4 +33,4 @@ In this repository go to **Settings**, then **Pages**. Under **Branch** choose `
 
 See `PROJECT_STATUS.md` for current progress and `docs/GAME_DESIGN.md` for how it all fits together.
 
-The font is Grandstander, used under the Open Font License (`assets/FONT_LICENSE.txt`). All artwork, music and sounds are original and made by the game's own code.
+The font is Grandstander, used under the Open Font License (`assets/FONT_LICENSE.txt`). 3D drawing uses three.js (MIT license, `js/lib/THREE_LICENSE.txt`). All artwork, music and sounds are original and made by the game's own code.

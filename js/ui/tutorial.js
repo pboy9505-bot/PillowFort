@@ -15,6 +15,7 @@
     { say: 'Every burglar we fluster drops gears. Keep it up!', wait: 'ev:clear', ok: {} },
     { say: 'Wave cleared! We have enough gears to improve that Slinger. Tap it.', at: cell(4, 4), wait: 'select', ok: { select: () => true } },
     { say: 'Tap Upgrade to make it stronger and faster.', at: node('.up'), wait: 'up', ok: { up: () => true } },
+    { say: 'Power, Speed and Reach can be raised separately, any time. Mix them to suit the spot!', at: node('.tunes'), tap: true, hold: true },
     { say: 'Two more things. This button speeds the game up when things are quiet.', at: node('#b-speed'), tap: true, hold: true, enter: () => { const x = $('#info .x'); step = null; if (x) x.click(); } },
     { say: 'The next wave is bigger. Start it when you are ready!', at: node('#b-go'), wait: 'wave', ok: { wave: () => true, card: () => true, place: () => true, select: () => true, up: () => true, close: () => true, sell: () => false } },
     { say: 'Keep defending. Build more if you have the gears!', wait: 'crowd', ok: { card: () => true, place: () => true, select: () => true, up: () => true, close: () => true } },
