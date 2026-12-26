@@ -142,7 +142,7 @@
       if (e.vulnT > 0) amt *= e.vulnV;
       if (e.hold > 0) amt *= e.holdV;
       if (e.D.pad && !(o && o.pierce)) amt = Math.max(amt * 0.3, amt - e.D.pad);
-      amt = Math.min(amt, e.hp); e.hp -= amt; e.hurt = 0.12; if (src) src.dealt += amt;
+      amt = Math.min(amt, e.hp); e.hp -= amt; e.hurt = 0.12; if (src) { src.dealt += amt; e.last = src.type; } else e.last = null;
       if (e.hp <= 0.001) this.ko(e);
     }
     ko(e) {
@@ -310,12 +310,14 @@
           if (p.kind === 'goo') { this.puddles.push({ id: uid++, x: p.tx, y: p.ty, r: p.s.pud, slow: p.s.slow, dps: p.dmg, dur: p.s.dur, root: p.s.root, t: 0, src: p.src, fizz: p.fizz, glue: p.glue }); this.emit('splotch', { x: p.tx, y: p.ty }); }
           else if (p.tower) { if (this.towers.includes(p.tower)) { p.tower.jam = 3.5; p.tower.jamK = p.kind; this.emit('jam', { x: p.tx, y: p.ty }); } }
           else {
+            let hits = 0;
             for (const e of this.enemies) if (!e.gone && hyp(e.x - p.tx, e.y - p.ty) < p.r + 0.15) {
+              hits++;
               this.hurt(e, p.dmg, p.src); if (e.gone) continue;
               if (p.s && p.s.slow) { e.slowV = p.s.slow * (e.D.boss ? 0.6 : 1); e.slowT = p.s.slowT; }
               if (p.kind === 'pillows') e.stun = e.D.boss ? 0.6 : 1.4;
             }
-            this.emit(p.kind === 'pillows' ? 'flump' : 'splat', { x: p.tx, y: p.ty, r: p.r });
+            this.emit(p.kind === 'pillows' ? 'flump' : 'splat', { x: p.tx, y: p.ty, r: p.r, n: hits });
           }
         } else { /* homing things chase one burglar */
           const e = p.e; if (e.gone || (p.kind === 'bubble' && e.hold > 0)) { p.done = true; if (p.kind === 'bubble') this.emit('pop', { x: p.x, y: p.y }); continue; }

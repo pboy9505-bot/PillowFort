@@ -1,6 +1,6 @@
 # Project status
 
-**Version 2.0.0** (December 26, 2026). Complete and playable from start to finish.
+**Version 2.1.0** (December 26, 2026). Complete and playable from start to finish.
 
 Read this file and `docs/GAME_DESIGN.md` before making a significant change.
 
@@ -12,6 +12,7 @@ Read this file and `docs/GAME_DESIGN.md` before making a significant change.
 * 5 rooms, 8 inventions with 16 final forms, 14 burglars including 5 bosses, 3 helpers
 * Story opening, before and after scenes for each room, and an ending
 * Tutorial, notebook, workbench, settings, saving, music and sound
+* 29 achievements and a Trophy Shelf
 * Upright phone, sideways phone, tablet and computer layouts
 
 ## How it was tested
@@ -28,7 +29,6 @@ Read this file and `docs/GAME_DESIGN.md` before making a significant change.
 ## Ideas for later
 * More rooms (treehouse, basement, school gym)
 * Seasonal versions (summer campout, Halloween)
-* Achievements
 * Saving mid-battle
 
 ## Rules for changes

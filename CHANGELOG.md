@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.0 (December 26, 2026)
+* 29 achievements in bronze, silver and gold, three of them secret, with pop-ups when earned
+* New Trophy Shelf on the title screen and room map, with progress bars
+* Progress already saved counts toward trophies about rooms, stars and burglars met
+
 ## 2.0.0 (December 26, 2026)
 **Brand new graphics.** The whole game is now real 3D.
 * Rooms are lit dollhouse scenes with shadows, lamps, furniture and a snowy night outside
