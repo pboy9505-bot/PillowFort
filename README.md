@@ -8,6 +8,7 @@ A free tower defense game that runs in any web browser. Two kids, one dog, a sno
 * 8 kid inventions, each with 3 levels, 2 final forms, and separate Power, Speed and Reach upgrades
 * 14 different burglars. Nobody gets hurt; they get flustered and run home
 * 3 helpers, 3 difficulties, star rewards, permanent upgrades and an endless Sleepover mode
+* 12 original songs, 3 sound effect styles and a jukebox
 * 29 achievements, including a few secrets
 * A short picture-book story and a guided tutorial
 * Plays on phones (upright or sideways), tablets and computers
@@ -30,6 +31,7 @@ In this repository go to **Settings**, then **Pages**. Under **Branch** choose `
 | Invention prices, power, names | `js/data/towers.js` |
 | Burglar toughness, speed, jokes | `js/data/enemies.js` |
 | Room layouts and waves | `js/data/levels.js` |
+| Songs | `js/data/music.js` |
 | Achievements | `js/data/achievements.js` |
 | Colors and buttons | `css/style.css` |
 

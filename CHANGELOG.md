@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.0 (December 26, 2026)
+* 12 original songs. Each room has its own, bosses and the final showdown have theirs, plus menu and ending music
+* Jukebox (in Settings, also from pause): pick one song, shuffle, or keep each room's own
+* Three sound effect styles: Toy Box, Saturday Cartoon and Arcade, with a sound board to try them
+* Burglar voices, giggles, and room sounds such as wind, a ticking clock, a crackling fire and Grandpa's snoring
+* Drums calm down between waves
+
 ## 2.1.0 (December 26, 2026)
 * 29 achievements in bronze, silver and gold, three of them secret, with pop-ups when earned
 * New Trophy Shelf on the title screen and room map, with progress bars

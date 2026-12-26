@@ -9,7 +9,7 @@
 
   Play.start = (i, diff, endless) => {
     G = Play.G = new OPF.Game(i, { diff, endless, perks: S.d.perks, unlock: Math.max(i, S.reach()) }); view.set(G); if (view.is3d) { OPF.Stage3.clear(); $('#stage').prepend(OPF.GL.cv); } Play.on = true; Play.paused = false; Play.speed = 1; acc = 0; last = {}; build = null; view.placing = false; view.aim = null; view.only = null; held = true; autoT = 0;
-    $('#menus').hidden = true; $('#menus').innerHTML = ''; $('#game').hidden = false; UI.scene = null; UI.closeModal(); UI.hush(); el.news.innerHTML = ''; el.boss.className = ''; el.speed.textContent = '1x'; el.speed.className = 'btn sq'; note(''); pick(null); cards(); Play.fit(); A.music('battle'); Play.tick(0);
+    $('#menus').hidden = true; $('#menus').innerHTML = ''; $('#game').hidden = false; UI.scene = null; UI.closeModal(); UI.hush(); el.news.innerHTML = ''; el.boss.className = ''; el.speed.textContent = '1x'; el.speed.className = 'btn sq'; note(''); pick(null); cards(); Play.fit(); A.music('battle', G.level.theme); Play.tick(0);
     const tut = i === 0 && !S.d.tut && !endless, before = endless ? [['theo', 'Sleepover mode! They keep coming until the pillows run out. Can we beat our record?']] : OPF.STORY.levels[i].before;
     UI.talk(before, () => { held = false; if (tut) OPF.Tutorial.begin(Play); });
   };
@@ -94,8 +94,8 @@
   function meet(type) { if (S.d.seen[type]) return; S.d.seen[type] = 1; S.put(); OPF.Trophies.look(); const e = OPF.ENEMIES[type]; if (type === 'raccoon' || OPF.Tutorial.on) return; el.news.innerHTML = `<div class="news"><img src="${OPF.crookPic(type)}" alt=""><div><b>New: ${e.name}</b>${e.note}</div></div>`; }
   function bank() { if (G.endless) { const w = Math.max(0, G.wave - 1); if (w > (S.d.best[G.li] || 0)) { S.d.best[G.li] = w; S.put(); OPF.Trophies.look(); return true; } } return false; }
   function onEvent(e) {
-    view.on(e); OPF.Trophies.on(e, G); A.play(e.k === 'leak' ? 'leak' : e.k); OPF.Tutorial.did('ev:' + e.k, e);
-    if (e.k === 'wave') { banner(!G.endless && e.n === G.total ? 'Final wave!' : 'Wave ' + e.n); A.music('battle'); } else if (e.k === 'boss') { A.music('boss'); banner(e.e.D.name + '!'); } else if (e.k === 'leak') { el.pil.classList.remove('bad'); void el.pil.offsetWidth; el.pil.classList.add('bad'); } else if (e.k === 'clear') { if (!OPF.Tutorial.on && !G.over) flash(`Wave ${e.n} cleared. <b>+${e.v} gears</b>`); autoT = 2.5; } else if (e.k === 'early') flash(`Brave! <b>+${e.v} gears</b> for starting early.`);
+    view.on(e); OPF.Trophies.on(e, G); A.play(e.k, e.k === 'ko' ? e.e : undefined); OPF.Tutorial.did('ev:' + e.k, e);
+    if (e.k === 'wave') { banner(!G.endless && e.n === G.total ? 'Final wave!' : 'Wave ' + e.n); A.music('battle'); if (e.n % 3 === 1 && e.n > 1) A.reshuffle(); } else if (e.k === 'boss') { A.music(e.e.type === 'bossMort' ? 'final' : 'boss'); banner(e.e.D.name + '!'); } else if (e.k === 'leak') { el.pil.classList.remove('bad'); void el.pil.offsetWidth; el.pil.classList.add('bad'); } else if (e.k === 'clear') { if (!OPF.Tutorial.on && !G.over) flash(`Wave ${e.n} cleared. <b>+${e.v} gears</b>`); autoT = 2.5; } else if (e.k === 'early') flash(`Brave! <b>+${e.v} gears</b> for starting early.`);
     else if (e.k === 'win') setTimeout(win, 2300); else if (e.k === 'lose') setTimeout(lose, 1300);
   }
   function win() {
@@ -126,7 +126,7 @@
     if (!Play.on) return; const T = OPF.Tutorial, stop = Play.paused || held || T.hold || !!G.over || !modalFree(), n = stop ? 0 : Play.speed;
     if (!stop) { acc += dt * n; let c = 0; while (acc >= 1 / 60 && c++ < 12) { G.update(1 / 60); acc -= 1 / 60; if (G.events.length) { const ev = G.events; G.events = []; for (const e of ev) onEvent(e); } if (G.over) break; } if (c > 12) acc = 0; G.enemies.forEach(e => { if (!e.met) { e.met = 1; meet(e.type); } }); if (S.d.auto && !T.on && G.wave > 0 && G.canCall() && !G.enemies.length && (autoT -= dt) <= 0) go(); T.tick(dt); }
     else if (G.events.length) { const ev = G.events; G.events = []; ev.forEach(onEvent); }
-    if (!Play.on) return; hud(); view.draw(dt, G.over ? 1 : n);
+    if (!Play.on) return; A.heat(G.enemies.length > 0); hud(); view.draw(dt, G.over ? 1 : n);
   };
   OPF.Play.el = el; OPF.Play.peek = () => ({ build, held });
 })(window.OPF = window.OPF || {});
