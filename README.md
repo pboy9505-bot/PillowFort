@@ -9,7 +9,7 @@ A free tower defense game that runs in any web browser. Two kids, one dog, a sno
 * 31 different burglars. Nobody gets hurt; they get flustered and run home
 * 3 helpers, 3 difficulties, star rewards, permanent upgrades and an endless Sleepover mode
 * 21 original songs, 3 sound effect styles and a jukebox
-* 34 achievements, including a few secrets
+* 37 achievements, including a few secrets
 * A short picture-book story and a guided tutorial
 * Plays on phones (upright or sideways), tablets and computers
 

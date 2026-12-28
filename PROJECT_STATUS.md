@@ -13,7 +13,7 @@ Read this file and `docs/GAME_DESIGN.md` before making a significant change.
 * Story opening, before and after scenes for each room, and an ending
 * Tutorial, notebook, workbench, settings, saving, music and sound
 * 21 songs, 3 sound styles, room ambience and a jukebox
-* 34 achievements and a Trophy Shelf
+* 37 achievements and a Trophy Shelf
 * Upright phone, sideways phone, tablet and computer layouts
 
 ## How it was tested
