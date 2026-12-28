@@ -91,6 +91,48 @@
       fort: [11, 3],
       props: [['carousel', 4, 7, 2], ['rocket', 17, 7, 2], ['toyshelf', 1, 0, 1], ['toyshelf', 4, 0, 1], ['toyshelf', 17, 0, 1], ['toyshelf', 20, 0, 1], ['presents', 8, 1, 1], ['presents', 14, 1, 1], ['teddy', 0, 7, 1], ['teddy', 21, 11, 1], ['globe', 11, 9, 1], ['rocking', 0, 11, 1], ['register', 11, 11, 1], ['teddy', 4, 3, 1], ['presents', 18, 3, 1]],
       waves: ['tip*24@0.5', 'scoot*22@0.45', 'coat*6@2.2', 'gus*8@1.5 rain*8@1+4', 'gus*18@0.9', 'digger*22@0.5 coach*4@2.5', 'balloon*34@0.3', 'plant*30@0.35 coat*10@1.2+4', 'coach*6@1.8 gus*16@1', 'wrap*24@0.6', 'tip*90@0.12', 'digger*24@0.5 balloon*24@0.45+3', 'coat*26@0.6 coach*5@2', 'rain*40@0.25 wrap*16@0.9+4', 'gus*26@0.7 scoot*40@0.25+5', 'bossChef*1@1 bossMagic*1@1+3 plant*20@0.6+4', 'coat*30@0.5 digger*24@0.6+4', 'tip*110@0.1 coach*6@2 wrap*16@0.9+5', 'bossDrip*1@1 bossSled*1@1+5 gus*16@1.1+5', 'bossMum*1@1+5 raccoon*50@0.5 coat*16@1.4+8 wrap*14@1.4+12']
+    },
+    {
+      name: 'The Train Station', theme: 'station', chapter: 3, size: [20, 12], gears: 700, hp: 3.34, grow: 0.17,
+      paths: [[[-1, 2], [15, 2], [15, 5], [4, 5], [4, 9], [17, 9]], [[-1, 7], [4, 7], [4, 9], [17, 9]]],
+      fort: [17, 9],
+      props: [['engine', 8, 6, 2], ['booth', 17, 1, 2], ['luggage', 2, 3, 1], ['waitbench', 6, 3, 1], ['luggage', 14, 7, 1], ['signal', 1, 6, 1], ['waitbench', 18, 6, 1], ['trunk', 0, 10, 1], ['luggage', 8, 11, 1], ['signal', 16, 4, 1], ['waitbench', 3, 0, 1], ['luggage', 10, 0, 1], ['signal', 13, 0, 1], ['trunk', 19, 11, 1]],
+      waves: ['tip*40@0.28', 'windup*16@0.8', 'scoot*40@0.22 rain*12@0.8+4', 'gus*18@0.9', 'medic*4@2.5 tip*40@0.25', 'digger*26@0.45 balloon*14@0.8+4', 'wrap*24@0.6', 'windup*28@0.45 coach*4@2.5', 'coat*24@0.65', 'medic*6@2 gus*18@0.9', 'balloon*40@0.24', 'scoot*80@0.12 medic*4@2.5', 'rain*40@0.25 windup*20@0.6+4', 'digger*32@0.38 wrap*14@1+4', 'coat*28@0.55 coach*5@2.2', 'gus*28@0.65 medic*6@2', 'bossWheels*2@4 windup*30@0.4+4', 'bossDuctor*1@1+4 scoot*40@0.35 gus*14@1.3+7']
+    },
+    {
+      name: 'The Library', theme: 'library', chapter: 3, size: [20, 12], gears: 740, hp: 3.35, grow: 0.17,
+      paths: [[[-1, 1], [5, 1], [5, 8], [9, 8], [9, 3], [13, 3], [13, 10], [18, 10], [18, 5]], [[20, 1], [16, 1], [16, 7], [13, 7], [13, 10], [18, 10], [18, 5]]],
+      fort: [18, 5],
+      props: [['readtable', 2, 4, 2], ['readtable', 2, 9, 2], ['bookstack', 0, 3, 1], ['shelf', 7, 0, 1], ['shelf', 10, 0, 1], ['shelf', 13, 0, 1], ['cardcat', 18, 0, 1], ['bookstack', 7, 5, 1], ['globe', 11, 6, 1], ['armchair', 11, 9, 1], ['cardcat', 2, 0, 1], ['bookstack', 10, 11, 1], ['globe', 15, 3, 1], ['armchair', 7, 10, 1], ['bookstack', 19, 8, 1], ['cardcat', 0, 7, 1]],
+      waves: ['plant*20@0.5', 'tip*50@0.2 digger*8@1.2+4', 'windup*24@0.5', 'wrap*20@0.7 medic*3@3', 'coat*22@0.7', 'rain*40@0.25', 'gus*22@0.8 medic*4@2.5', 'plant*40@0.25 coach*5@2', 'digger*32@0.38', 'balloon*38@0.26 windup*16@0.8+4', 'scoot*90@0.11', 'medic*8@1.5 coat*22@0.7', 'wrap*32@0.45', 'gus*26@0.7 rain*30@0.4+4', 'windup*44@0.28 coach*6@2', 'digger*30@0.4 plant*30@0.4+4', 'tip*130@0.085 medic*8@1.6', 'bossMagic*1@1 bossNap*1@1+4 plant*24@0.5+5', 'bossShush*1@1+4 coat*18@1.1 wrap*16@1.2+7']
+    },
+    {
+      name: 'The Candy Factory', theme: 'candy', chapter: 3, size: [21, 12], gears: 900, hp: 3, grow: 0.17,
+      paths: [[[-1, 10], [3, 10], [3, 2], [7, 2], [7, 7], [12, 7], [12, 2], [18, 2], [18, 8]], [[9, 12], [9, 10], [15, 10], [15, 5], [18, 5], [18, 8]]],
+      fort: [18, 8],
+      props: [['vat', 9, 3, 2], ['mixer', 4, 8, 2], ['gumball', 5, 5, 1], ['lollies', 1, 4, 1], ['candycane', 5, 0, 1], ['cupcakes', 13, 0, 1], ['gumball', 16, 0, 1], ['lollies', 13, 8, 1], ['candycane', 17, 11, 1], ['cupcakes', 0, 0, 1], ['gumball', 20, 3, 1], ['lollies', 12, 11, 1], ['candycane', 1, 11, 1], ['cupcakes', 20, 11, 1], ['candycane', 14, 4, 1]],
+      waves: ['scoot*36@0.3', 'gus*12@1.2 tip*20@0.5+3', 'windup*18@0.65', 'wrap*16@0.8 coach*3@3', 'balloon*30@0.34', 'medic*5@2 gus*20@0.8', 'coat*26@0.6', 'digger*34@0.36', 'rain*46@0.22 medic*5@2.2', 'windup*40@0.3 scoot*30@0.4+4', 'plant*44@0.23', 'wrap*34@0.42 medic*5@2.2', 'gus*30@0.6 coach*6@2', 'balloon*44@0.22 coat*16@1+4', 'scoot*110@0.09', 'digger*36@0.34 windup*24@0.6+4', 'coat*34@0.45 medic*8@1.6', 'bossChef*2@4 bossDrip*1@1+3 wrap*20@0.7+5', 'bossFudge*1@1+4 gus*24@0.8 medic*6@2.4+7']
+    },
+    {
+      name: 'The Winter Carnival', theme: 'carnival', chapter: 3, size: [22, 12], gears: 820, hp: 2.26, grow: 0.17,
+      paths: [[[-1, 3], [4, 3], [4, 8], [8, 8], [8, 5], [12, 5], [12, 9], [19, 9], [19, 5]], [[15, -1], [15, 2], [12, 2], [12, 5], [12, 9], [19, 9], [19, 5]], [[6, 12], [6, 8], [8, 8], [8, 5], [12, 5], [12, 9], [19, 9], [19, 5]]],
+      fort: [19, 5],
+      props: [['ferris', 1, 5, 2], ['bigtop', 18, 1, 2], ['bigtop', 8, 1, 2], ['popcart', 6, 3, 1], ['strongbell', 10, 7, 1], ['balloons', 14, 7, 1], ['popcart', 15, 11, 1], ['balloons', 2, 10, 1], ['bigtop', 15, 5, 2], ['lamppost', 6, 6, 1], ['lamppost', 17, 4, 1], ['pine', 0, 0, 1], ['pine', 21, 11, 1], ['snowman', 10, 11, 1], ['strongbell', 21, 8, 1], ['balloons', 6, 0, 1]],
+      waves: ['tip*60@0.18', 'balloon*30@0.35', 'windup*28@0.42 rain*14@0.8+4', 'gus*22@0.8', 'coat*24@0.65 medic*4@2.5', 'scoot*70@0.13', 'wrap*28@0.5 coach*5@2.2', 'digger*36@0.34', 'balloon*46@0.21 medic*5@2.2', 'plant*46@0.22 gus*12@1.2+4', 'windup*48@0.25', 'coat*34@0.45 coach*6@2', 'medic*10@1.2 rain*44@0.24', 'gus*34@0.52', 'tip*140@0.075 wrap*20@0.8+4', 'digger*40@0.3 balloon*30@0.4+4', 'scoot*120@0.08 windup*30@0.45+4', 'bossAxel*1@1 bossSled*1@1+3 balloon*36@0.35+5', 'coat*40@0.38 medic*10@1.4', 'bossStilts*1@1+4 balloon*34@0.5 gus*22@0.9+7']
+    },
+    {
+      name: 'The Clock Tower', theme: 'clock', chapter: 3, size: [20, 12], gears: 860, hp: 5.05, grow: 0.17,
+      paths: [[[5, 12], [5, 10], [2, 10], [2, 4], [15, 4], [15, 7], [10, 7]], [[-1, 4], [15, 4], [15, 7], [10, 7]], [[20, 1], [18, 1], [18, 10], [2, 10], [2, 4], [15, 4], [15, 7], [10, 7]]],
+      fort: [10, 7],
+      props: [['bigcog', 7, 5, 2], ['bigcog', 16, 2, 2], ['cog', 4, 6, 1], ['bell', 12, 2, 1], ['lever', 0, 3, 1], ['weights', 0, 7, 1], ['cog', 9, 2, 1], ['weights', 5, 2, 1], ['lever', 16, 5, 1], ['cog', 13, 9, 1], ['bell', 4, 8, 1], ['cog', 7, 9, 1], ['lever', 19, 0, 1], ['weights', 19, 11, 1], ['cog', 0, 11, 1], ['bell', 12, 11, 1]],
+      waves: ['windup*24@0.5', 'digger*30@0.4', 'gus*22@0.8 medic*4@2.5', 'scoot*80@0.12', 'wrap*30@0.48 coach*5@2.2', 'coat*30@0.52', 'balloon*46@0.21 windup*20@0.6+4', 'rain*50@0.2 medic*6@2', 'windup*52@0.23', 'gus*34@0.52 coach*6@2', 'plant*50@0.2 digger*20@0.6+4', 'medic*12@1 wrap*30@0.5', 'tip*150@0.07', 'coat*38@0.4 windup*30@0.45+4', 'digger*44@0.27 medic*8@1.6', 'balloon*54@0.18 gus*20@0.9+4', 'scoot*130@0.075 coach*8@1.6', 'bossDodge*1@1 bossNap*1@1+3 windup*40@0.35+5', 'gus*40@0.44 wrap*30@0.55+4', 'bossTock*1@1+4 windup*50@0.32 medic*8@2+7']
+    },
+    {
+      name: 'The Museum of Never Played With', short: 'The Museum', theme: 'museum', chapter: 3, size: [22, 12], gears: 1100, hp: 3, grow: 0.17,
+      paths: [[[-1, 10], [4, 10], [4, 6], [1, 6], [1, 2], [7, 2], [7, 9], [11, 9], [11, 6], [15, 6]], [[22, 1], [14, 1], [14, 4], [20, 4], [20, 10], [11, 10], [11, 6], [15, 6]], [[4, -1], [4, 2], [7, 2], [7, 9], [11, 9], [11, 6], [15, 6]]],
+      fort: [15, 6],
+      props: [['dino', 17, 6, 2], ['showcase', 3, 4, 1], ['showcase', 9, 7, 1], ['showcase', 9, 3, 1], ['showcase', 13, 8, 1], ['ropes', 0, 0, 1], ['bust', 9, 0, 1], ['bust', 12, 0, 1], ['showcase', 18, 9, 1], ['bust', 6, 11, 1], ['pedestal', 9, 11, 1], ['showcase', 13, 11, 1], ['pedestal', 13, 3, 1], ['bust', 0, 8, 1], ['pedestal', 2, 8, 1], ['showcase', 21, 7, 1], ['ropes', 18, 2, 1], ['pedestal', 5, 7, 1], ['bust', 21, 11, 1]],
+      waves: ['tip*50@0.24', 'windup*20@0.6', 'gus*16@1 coach*3@3', 'balloon*34@0.3', 'coat*30@0.52 medic*5@2.2', 'digger*40@0.3', 'wrap*36@0.4 windup*20@0.7+4', 'scoot*120@0.08', 'medic*10@1.2 gus*30@0.6', 'rain*56@0.18 plant*30@0.4+4', 'coat*40@0.38 coach*7@1.8', 'windup*60@0.2', 'balloon*56@0.17 wrap*24@0.7+4', 'digger*48@0.25 medic*8@1.6', 'gus*44@0.4', 'tip*180@0.06 coat*24@0.8+5', 'bossDuctor*1@1 bossShush*1@1+3 windup*36@0.4+6', 'scoot*130@0.075 medic*10@1.4', 'bossFudge*1@1 bossStilts*1@1+8 gus*24@0.8+10', 'wrap*44@0.35 coach*8@1.6 balloon*40@0.35+4', 'bossPrist*1@1+5 windup*50@0.4 coat*24@1+8 medic*10@2+10']
     }
   ];
   OPF.DIFFS = {
@@ -98,6 +140,11 @@
     classic: { name: 'Classic', text: 'The real operation.', hp: 1, pillows: 20, gears: 1 },
     midnight: { name: 'Midnight', text: 'Tough! Win for a moon badge worth 1 star.', hp: 1.35, pillows: 12, gears: 1 }
   };
-  /* number of the first room in chapter 2 */
-  OPF.CH2 = OPF.LEVELS.findIndex(l => l.chapter === 2);
+  /* chapters: which story scenes play before and after each one. "from" and "to" are worked out below */
+  OPF.CHAPTERS = [
+    { name: 'The Toy Drive', end: 'ending', done: 'ended' },
+    { name: 'Mother Knows Best', intro: 'chapter2', seen: 'ch2', end: 'ending2', done: 'ended2' },
+    { name: 'Hands Off!', intro: 'chapter3', seen: 'ch3', end: 'ending3', done: 'ended3' }
+  ];
+  OPF.CHAPTERS.forEach((c, i) => { const of = OPF.LEVELS.map((l, k) => (l.chapter || 1) === i + 1 ? k : -1).filter(k => k >= 0); c.from = of[0]; c.to = of[of.length - 1]; });
 })(window.OPF = window.OPF || {});

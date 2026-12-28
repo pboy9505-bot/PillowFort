@@ -228,6 +228,8 @@
         let sp = D.speed * (1 - Math.min(0.75, e.slow));
         e.hyped = coaches.some(c => c !== e && hyp(c.x - e.x, c.y - e.y) < 1.7);
         if (e.hyped && !D.boss) sp *= 1.4;
+        if (D.rev) sp *= 1 + (D.rev - 1) * (1 - e.hp / e.max);
+        if (D.heal && !(e.hold > 0 || e.stun > 0 || e.root > 0)) { e.healT = (e.healT === undefined ? D.heal : e.healT) - dt; if (e.healT <= 0) { e.healT = D.heal; let any = 0; for (const o of this.enemies) if (o !== e && !o.gone && !o.D.heal && o.hp < o.max && hyp(o.x - e.x, o.y - e.y) < 1.8) { o.hp = Math.min(o.max, o.hp + o.max * (o.D.boss ? 0.015 : 0.14)); any = 1; } if (any) this.emit('heal', { x: e.x, y: e.y }); } }
         if (D.dash) { e.dashT -= dt; if (e.dashT <= 0) { e.dashT = D.dash; e.dash = 1.2; this.emit('dash', { x: e.x, y: e.y }); } if (e.dash > 0) sp *= 2.8; }
         if (D.throwT) {
           e.thr -= dt;

@@ -54,7 +54,7 @@
   const P0 = (g, x, y) => { g.fillStyle = 'rgba(255,248,232,.75)'; for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; g.beginPath(); g.ellipse(x + Math.cos(a) * 7, y + Math.sin(a) * 7, 5, 3, a, 0, 7); g.fill(); } E(g, x, y, 3.4, 3.4, '#ffc94a'); };
 
   OPF.paintFloor = function (g, theme, W, H, routes) {
-    theme = { basement: 'garage', backyard: 'yard', shop: 'kitchen', upstairs: 'attic', pond: 'yard', gym: 'garage', street: 'yard' }[theme] || theme;
+    theme = { basement: 'garage', backyard: 'yard', shop: 'kitchen', upstairs: 'attic', pond: 'yard', gym: 'garage', street: 'yard', station: 'garage', library: 'living', candy: 'kitchen', carnival: 'yard', clock: 'attic', museum: 'living' }[theme] || theme;
     const rnd = D.rng(theme.length * 31 + 7); FLOORS[theme](g, W, H, routes, rnd);
     /* cozy night light: dim, cool edges and a warm middle */
     const v = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.32, W / 2, H / 2, Math.max(W, H) * 0.64), dark = { yard: '34,38,110', garage: '26,20,70', kitchen: '60,30,90', living: '50,16,60', attic: '22,8,50' }[theme]; v.addColorStop(0, `rgba(${dark},0)`); v.addColorStop(1, `rgba(${dark},.5)`); g.fillStyle = v; g.fillRect(0, 0, W, H);

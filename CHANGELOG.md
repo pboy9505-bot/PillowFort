@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.0.0 (December 28, 2026)
+**Chapter 3: Hands Off!** Somebody has emptied every toy box in town.
+* Six new rooms: The Train Station, The Library, The Candy Factory, The Winter Carnival, The Clock Tower and The Museum of Never Played With
+* Six new bosses: Connie Ductor, The Shusher, Duke Fudgington, Long Larry, Tilda Tock and Percival Pristine
+* Two new burglars. Wind-Up Walter speeds up the more you hit him, and Cocoa Carla calms nearby burglars back down
+* New story scenes, a new ending, six new songs, new room sounds and three new trophies. Full Moon, Fluffiest Fort in Town and Rogues' Gallery now count chapter 3 too
+* The room list opens at the room you are up to
+
 ## 4.0.0 (December 28, 2026)
 **Six rooms in each chapter, twelve in all.**
 * Four new rooms: The Upstairs Hall (chapter 1), The Frozen Pond, The School Gym and Main Street (chapter 2), each with its own look, furniture, sounds and story scenes

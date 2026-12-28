@@ -17,6 +17,8 @@ A blizzard, a sleeping grandpa, and the town's Toy Drive in the attic. The gang 
 
 **Chapter 2.** Mortimer goes straight for one happy week. Then his mother arrives to take the gang back: Big Drip in the basement, Baron von Slush in the backyard, Triple Axel on the pond, Coach Crusher in the gym, the Plowman on Main Street, and Mother Fumblewick herself at the Toy Shop. She ends up mending the pillows.
 
+**Chapter 3.** Percival Pristine collects toys and never plays with them. He hires every burglar the kids sent home and empties the town's toy boxes. The trail runs through Connie Ductor's train station, the Shusher's library, Duke Fudgington's candy factory, Long Larry's carnival and Tilda Tock's clock tower to the Museum of Never Played With. He is won over by a toy train and its first dent.
+
 ## How a battle works
 Burglars walk the path. If one arrives, it steals pillows; at zero pillows the fort falls. Gears come from flustered burglars, cleared waves and calling waves early.
 
@@ -36,7 +38,7 @@ Each burglar asks a different question:
 | Just One Tall Man | Splits into 3 raccoons | Splash behind him |
 
 ## Rewards
-90% of pillows kept is 3 stars, half is 2, any win is 1. A Midnight win adds a moon worth 1 star. That makes 48 stars in all, and the workbench costs 36 to fill, so players choose what to improve and can swap any time.
+90% of pillows kept is 3 stars, half is 2, any win is 1. A Midnight win adds a moon worth 1 star. That makes 72 stars in all, and the workbench costs 36 to fill, so players choose what to improve and can swap any time.
 
 ## Upgrades
 An invention climbs 3 levels, then takes one of two final forms. Separately, at any time, Power (+20%), Speed (+15%) and Reach (+7%) can each be raised five notches. Prices are in `js/data/towers.js`.

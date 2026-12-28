@@ -124,4 +124,5 @@
   };
   /* kids stand, breathe, wave and cheer */
   function hero(n, s) { const t = s.t, b = s.cheer ? Math.abs(Math.sin(t * 6)) * 0.07 : Math.sin(t * 2.4) * 0.006; switch (n) { case 'legL': case 'legR': return { y: s.cheer ? b : 0 }; case 'armL': return s.cheer ? { rx: -2.8 + Math.sin(t * 12) * 0.25, rz: 0.5, y: b } : { rx: Math.sin(t * 2) * 0.06, rz: -0.28, y: b }; case 'armR': return s.cheer ? { rx: -2.8 - Math.sin(t * 12) * 0.25, rz: -0.5, y: b } : s.point ? { rx: -1.75 + Math.sin(t * 2) * 0.05, rz: 0.35, y: b } : { rx: -Math.sin(t * 2) * 0.06, rz: 0.28, y: b }; case 'head': return { y: b, rz: Math.sin(t * 1.1) * 0.05, ry: Math.sin(t * 0.7) * 0.12 }; case 'cape': return { y: b, rx: 0.12 + Math.sin(t * 2.2) * 0.05 }; } return { y: b }; }
+  OPF.PeopleKit = { person, walk, beanie, topHat, tire, SKIN };
 })(window.OPF = window.OPF || {});

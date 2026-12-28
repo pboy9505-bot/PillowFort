@@ -19,7 +19,7 @@
     test(on, G) { const r = T.facts(G); for (const a of LIST) if (a.on === on && !S.d.ach[a.id] && a.check(r)) award(a); },
     on(e, G) {
       switch (e.k) {
-        case 'ko': T.add('ko'); if (e.e.type === 'raccoon') T.add('coon'); if (e.e.D.boss && e.e.last === 'tickle') T.add('bossTickle'); break;
+        case 'ko': T.add('ko'); if (e.e.type === 'raccoon') T.add('coon'); if (e.e.type === 'medic' || e.e.type === 'windup') T.add(e.e.type); if (e.e.D.boss && e.e.last === 'tickle') T.add('bossTickle'); break;
         case 'early': T.add('early'); break; case 'spook': T.add('dog'); break; case 'bump': T.add('duck'); break; case 'trap': T.add('bubble'); break; case 'ice': T.add('ice'); break; case 'kernel': T.add('corn'); break; case 'coins': T.add('pig', e.v); break; case 'zip': T.add('plane'); break;
         case 'dog': case 'cocoa': G.helped = true; break; case 'flump': G.helped = true; T.best('flump', e.n || 0); break;
         case 'build': G.built = (G.built || 0) + 1; G.used = G.used || {}; G.towers.forEach(t => { G.used[t.type] = 1; }); T.test('build', G); break;

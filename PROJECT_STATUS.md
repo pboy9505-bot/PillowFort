@@ -1,6 +1,6 @@
 # Project status
 
-**Version 4.0.0** (December 28, 2026). Complete and playable from start to finish.
+**Version 5.0.0** (December 28, 2026). Complete and playable from start to finish.
 
 Read this file and `docs/GAME_DESIGN.md` before making a significant change.
 
@@ -9,16 +9,16 @@ Read this file and `docs/GAME_DESIGN.md` before making a significant change.
 * **Lead developer:** Claude. Builds, tests, fixes, and explains in plain language.
 
 ## Finished
-* 12 rooms in 2 chapters of 6, 12 inventions with 24 final forms, 23 burglars including 12 bosses, 3 helpers
+* 18 rooms in 3 chapters of 6, 12 inventions with 24 final forms, 31 burglars including 18 bosses, 3 helpers
 * Story opening, before and after scenes for each room, and an ending
 * Tutorial, notebook, workbench, settings, saving, music and sound
-* 15 songs, 3 sound styles, room ambience and a jukebox
+* 21 songs, 3 sound styles, room ambience and a jukebox
 * 34 achievements and a Trophy Shelf
 * Upright phone, sideways phone, tablet and computer layouts
 
 ## How it was tested
-* A robot player (`tools/bot.js`) won all 12 rooms on Cozy and Classic with no permanent upgrades, and all 12 on Midnight with workbench upgrades.
-* Difficulty was measured by making burglars tougher until the robot lost. Room 1 can take about 2 times the toughness, room 6 about 1.4 and room 12 about 1.16. The number should keep falling from room to room.
+* A robot player (`tools/bot.js`) won all 18 rooms on Cozy and Classic with no permanent upgrades, and all 18 on Midnight with workbench upgrades.
+* Difficulty was measured by making burglars tougher until the robot lost. Room 1 can take about 2 times the toughness, room 6 about 1.4 and room 12 about 1.16. Chapter 3 rooms sit between about 1.1 and 1.2 even though the robot plays with every invention.
 * A robot that builds only 3 gadgets and never upgrades loses every room on Classic.
 * The tutorial, every room's win screen, both endings, losing, saving, pausing, zooming, rotating the phone mid-battle and Sleepover mode were run in Chrome at phone and computer sizes.
 
@@ -29,7 +29,7 @@ Read this file and `docs/GAME_DESIGN.md` before making a significant change.
 * iPhones with the silent switch on may play no sound.
 
 ## Ideas for later
-* Chapter 3 (train station, toy factory)
+* Chapter 4, if there is one
 * Seasonal versions (summer campout, Halloween)
 * Saving mid-battle
 
