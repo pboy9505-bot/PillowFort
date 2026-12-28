@@ -1,6 +1,6 @@
 # Project status
 
-**Version 3.0.0** (December 26, 2026). Complete and playable from start to finish.
+**Version 4.0.0** (December 28, 2026). Complete and playable from start to finish.
 
 Read this file and `docs/GAME_DESIGN.md` before making a significant change.
 
@@ -9,15 +9,16 @@ Read this file and `docs/GAME_DESIGN.md` before making a significant change.
 * **Lead developer:** Claude. Builds, tests, fixes, and explains in plain language.
 
 ## Finished
-* 8 rooms in 2 chapters, 12 inventions with 24 final forms, 19 burglars including 8 bosses, 3 helpers
+* 12 rooms in 2 chapters of 6, 12 inventions with 24 final forms, 23 burglars including 12 bosses, 3 helpers
 * Story opening, before and after scenes for each room, and an ending
 * Tutorial, notebook, workbench, settings, saving, music and sound
-* 12 songs, 3 sound styles, room ambience and a jukebox
+* 15 songs, 3 sound styles, room ambience and a jukebox
 * 34 achievements and a Trophy Shelf
 * Upright phone, sideways phone, tablet and computer layouts
 
 ## How it was tested
-* A robot player (`tools/bot.js`) won all 8 rooms on Cozy and Classic with no permanent upgrades. On Midnight with workbench upgrades it won every room except The Living Room.
+* A robot player (`tools/bot.js`) won all 12 rooms on Cozy and Classic with no permanent upgrades, and all 12 on Midnight with workbench upgrades.
+* Difficulty was measured by making burglars tougher until the robot lost. Room 1 can take about 2 times the toughness, room 6 about 1.4 and room 12 about 1.16. The number should keep falling from room to room.
 * A robot that builds only 3 gadgets and never upgrades loses every room on Classic.
 * The tutorial, every room's win screen, both endings, losing, saving, pausing, zooming, rotating the phone mid-battle and Sleepover mode were run in Chrome at phone and computer sizes.
 
@@ -28,7 +29,7 @@ Read this file and `docs/GAME_DESIGN.md` before making a significant change.
 * iPhones with the silent switch on may play no sound.
 
 ## Ideas for later
-* Chapter 3 (school gym, town square)
+* Chapter 3 (train station, toy factory)
 * Seasonal versions (summer campout, Halloween)
 * Saving mid-battle
 

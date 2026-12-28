@@ -9,13 +9,13 @@ Clever kids beat silly grown-ups with things from around the house. Nobody is ev
 * **Biscuit**, the dog. Red helmet. Brave for a biscuit.
 * **Grandpa Walt**, technically in charge. Asleep throughout, including in the Living Room.
 * **The Fumblewick Gang.** In nine years they have stolen one spoon, and it was theirs.
-  * Big Gus, Wheels McSkid, Chef Swipe, The Great Fumblini
+  * Big Gus, Wheels McSkid, Chef Swipe, The Great Fumblini, Snoozy Sal
   * **Mortimer Fumblewick**, the boss. Nobody ever let him into a pillow fort.
 
 ## Story
 A blizzard, a sleeping grandpa, and the town's Toy Drive in the attic. The gang fails at each door and tries the next, so the kids fall back room by room to the fort. In the end Mortimer gets invited in, and the gang delivers the presents.
 
-**Chapter 2.** Mortimer goes straight for one happy week. Then his mother arrives to take the gang back: Big Drip in the basement, Baron von Slush in the backyard, and Mother Fumblewick herself at the Toy Shop. She ends up mending the pillows.
+**Chapter 2.** Mortimer goes straight for one happy week. Then his mother arrives to take the gang back: Big Drip in the basement, Baron von Slush in the backyard, Triple Axel on the pond, Coach Crusher in the gym, the Plowman on Main Street, and Mother Fumblewick herself at the Toy Shop. She ends up mending the pillows.
 
 ## How a battle works
 Burglars walk the path. If one arrives, it steals pillows; at zero pillows the fort falls. Gears come from flustered burglars, cleared waves and calling waves early.
@@ -36,13 +36,16 @@ Each burglar asks a different question:
 | Just One Tall Man | Splits into 3 raccoons | Splash behind him |
 
 ## Rewards
-90% of pillows kept is 3 stars, half is 2, any win is 1. A Midnight win adds a moon worth 1 star. That makes 32 stars in all, and the workbench costs 36 to fill, so players choose what to improve and can swap any time.
+90% of pillows kept is 3 stars, half is 2, any win is 1. A Midnight win adds a moon worth 1 star. That makes 48 stars in all, and the workbench costs 36 to fill, so players choose what to improve and can swap any time.
 
 ## Upgrades
 An invention climbs 3 levels, then takes one of two final forms. Separately, at any time, Power (+20%), Speed (+15%) and Reach (+7%) can each be raised five notches. Prices are in `js/data/towers.js`.
 
 ## Look
 Toy figures in a dollhouse at night: warm lamps against cold blue snow, rounded shapes, soft shadows. The 3D models are built by code in `js/art3d`. The original flat drawings in `js/art` are the backup for devices without 3D. On upright phones the room itself turns sideways so the board fills the screen.
+
+## Adding a room
+Waves and path go in `js/data/levels.js`, words in `js/data/story.js` (same order), the look in `js/art3d/rooms3d_more.js`, a song in `ROOM_SONG` (`js/data/music.js`) and room sounds in `js/core/audio.js`. Stars are saved by room number, so add new rooms at the end, or extend the move-over step in `js/core/save.js`.
 
 ## How the code is split
 * `js/data` words and numbers, safe to edit

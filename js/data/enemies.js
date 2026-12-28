@@ -20,11 +20,15 @@
     bossChef: { name: 'Chef Swipe', boss: 1, nerve: 2500, speed: 0.45, gears: 150, steals: 8, throwT: 5.5, throwK: 'dough', note: 'Lobs sticky dough that jams your inventions.' },
     bossMagic: { name: 'The Great Fumblini', boss: 1, nerve: 3300, speed: 0.48, gears: 180, steals: 10, warp: 7, hideAfter: 1.6, note: 'Poof! He vanishes and pops up farther along.' },
     bossMort: { name: 'Mortimer Fumblewick', boss: 2, nerve: 6400, speed: 0.36, gears: 300, steals: 20, throwT: 7, throwK: 'claw', phases: [0.66, 0.33], note: 'The mastermind, driving the Grab-O-Tron 3000.' },
+    bossNap: { name: 'Snoozy Sal', boss: 1, nerve: 4000, speed: 0.4, gears: 200, steals: 10, throwT: 6, throwK: 'pillow', dash: 7, note: 'Burgles in his sleep. Swings a pillow, and sometimes sleep-sprints.' },
+    bossAxel: { name: 'Triple Axel', boss: 1, nerve: 5600, speed: 0.55, gears: 250, steals: 10, dash: 4, phases: [0.66, 0.33], note: 'Figure skating villain. Gives himself a perfect ten.' },
+    bossDodge: { name: 'Coach Crusher', boss: 1, nerve: 7000, speed: 0.4, gears: 260, steals: 12, throwT: 4, throwK: 'ball', cheer: 0.4, pad: 8, note: 'Throws dodgeballs at your inventions and yells at everyone to hustle.' },
+    bossPlow: { name: 'The Plowman', boss: 1, nerve: 7600, speed: 0.42, gears: 300, steals: 14, pad: 16, dash: 8, note: 'Drives a snowplow with a very thick blade. Bring feathers and airplanes.' },
     bossDrip: { name: 'Big Drip', boss: 1, nerve: 4600, speed: 0.44, gears: 220, steals: 10, throwT: 5.5, throwK: 'plunger', note: 'A plumber gone wrong. Flings plungers that jam inventions.' },
     bossSled: { name: 'Baron von Slush', boss: 1, nerve: 5400, speed: 0.5, gears: 240, steals: 10, dash: 5, phases: [0.5], note: 'Three-time sledding champion of his own driveway.' },
     bossMum: { name: 'Mother Fumblewick', boss: 2, nerve: 8800, speed: 0.34, gears: 400, steals: 20, throwT: 6, throwK: 'yarn', phases: [0.75, 0.5, 0.25], note: 'Mortimer\'s mother. Eighty-one years old and never once been told no.' }
   };
-  OPF.ENEMY_ORDER = ['tip', 'scoot', 'gus', 'rain', 'plant', 'balloon', 'coach', 'coat', 'raccoon', 'digger', 'wrap', 'bossGus', 'bossWheels', 'bossChef', 'bossMagic', 'bossMort', 'bossDrip', 'bossSled', 'bossMum'];
+  OPF.ENEMY_ORDER = ['tip', 'scoot', 'gus', 'rain', 'plant', 'balloon', 'coach', 'coat', 'raccoon', 'digger', 'wrap', 'bossGus', 'bossWheels', 'bossChef', 'bossMagic', 'bossNap', 'bossMort', 'bossDrip', 'bossSled', 'bossAxel', 'bossDodge', 'bossPlow', 'bossMum'];
   /* Things they shout as they run away */
   OPF.YELPS = ['I quit!', 'Not the socks!', 'My eyebrows!', 'I want my mom!', 'Too fluffy!', 'Nope nope nope', 'I was never here!', 'So sticky!', 'Tell no one!', 'Retreat!', 'I need a nap', 'Worst job ever', 'Hee hee... stop!', 'My good shoes!'];
 })(window.OPF = window.OPF || {});

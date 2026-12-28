@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.0.0 (December 28, 2026)
+**Six rooms in each chapter, twelve in all.**
+* Four new rooms: The Upstairs Hall (chapter 1), The Frozen Pond, The School Gym and Main Street (chapter 2), each with its own look, furniture, sounds and story scenes
+* Four new bosses: Snoozy Sal, Triple Axel, Coach Crusher and The Plowman. Pillows and dodgeballs can jam inventions
+* Difficulty retuned across the whole game so every room is a step up from the one before. The old game got harder and easier in a zigzag: the Living Room and Attic were tougher than rooms after them
+* Three new songs: Figure Eights, Dodgeball Shuffle and Main Street Strut. Each of the twelve rooms has its own
+* Old saves carry over: stars, moons and records move to the right rooms, and anything already unlocked stays unlocked
+
 ## 3.0.1 (December 28, 2026)
 * Fixed: tapping the top half of a placed invention did nothing, so upgrades were easy to miss
 * New green Upgrade button, green arrows over anything you can afford to upgrade, and arrows in the panel to step through your inventions
