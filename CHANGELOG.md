@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.1 (December 28, 2026)
+* Fixed: tapping the top half of a placed invention did nothing, so upgrades were easy to miss
+* New green Upgrade button, green arrows over anything you can afford to upgrade, and arrows in the panel to step through your inventions
+* A reminder shows until you upgrade something for the first time
+
 ## 3.0.0 (December 26, 2026)
 **Bigger maps, a second chapter and more inventions.**
 * The first five rooms rebuilt larger, with paths up to twice as long, extra twists and more waves

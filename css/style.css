@@ -137,3 +137,10 @@ button:focus-visible, input:focus-visible { outline: 3px solid #fff; outline-off
 #cards { grid-template-columns: repeat(3, 1fr); } .tune u { width: 9px; } .tune i { gap: 2px; }
 @media (orientation: landscape) and (max-height: 520px) { #cards { grid-template-columns: repeat(6, 1fr); } .tw span { display: none; } .tw b { font-size: 12.5px; gap: 1px; } .tw b img { width: 12px; } }
 @media (max-aspect-ratio: 1/1) { #cards { grid-template-columns: repeat(6, 1fr); height: clamp(112px, 17vh, 190px); gap: 5px; } .tw b { font-size: clamp(13px, 3.6vw, 18px); } }
+
+/* ---------- upgrade button ---------- */
+.hp.upb { flex: 1.7; background: linear-gradient(#6b78c8, #4c58a6); box-shadow: 0 4px 0 #2b3370; color: #fff; align-content: center; line-height: 1.05; } .hp.upb b { font-size: 17px; font-weight: 800; } .hp.upb small { font-size: 12.5px; font-weight: 700; } .hp.upb.ready { background: linear-gradient(#a4f59a, #46c962); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .6), 0 4px 0 #23873f; color: var(--ink); animation: pulse 1.2s infinite; }
+.step { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; color: var(--soft); } .step button { width: 44px; height: 36px; border: 0; border-radius: 10px; background: #e6e0ec; font-size: 26px; font-weight: 800; line-height: 1; cursor: pointer; color: var(--ink); }
+@media (max-aspect-ratio: 1/1) { #dock { grid-template-columns: 1.55fr 1fr; } .hp.upb b { font-size: 14px; } .hp.upb small { font-size: 11.5px; } .hp img { height: 38px; } }
+@media (orientation: landscape) and (max-height: 520px) { .hp.upb b { font-size: 14px; } .hp.upb small { font-size: 11px; } .step { position: absolute; right: 44px; top: 5px; } .step button { height: 30px; width: 36px; } }
+@media (orientation: landscape) and (max-height: 520px) { #info h3:has(+ .step) { padding-right: 178px; font-size: 16px; min-height: 32px; } }

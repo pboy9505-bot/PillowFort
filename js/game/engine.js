@@ -94,6 +94,10 @@
       if (t.lv < 3) t.lv++; else { t.branch = br; t.lv = 4; }
       this.emit('upgrade', { x: t.x, y: t.y }); return true;
     }
+    /* the cheapest thing you could improve on this invention right now */
+    cheapest(t) { const c = [this.upCost(t, 'A'), this.upCost(t, 'B')].concat(Object.keys(OPF.TUNES).map(k => this.tuneCost(t, k))).filter(v => v !== null); return c.length ? Math.min(...c) : null; }
+    /* a real level-up or final form is affordable */
+    canUp(t) { const c = [this.upCost(t, 'A'), this.upCost(t, 'B')].filter(v => v !== null); return c.length > 0 && Math.min(...c) <= this.gears; }
     sellValue(t) { return Math.floor(t.spent * OPF.SELL); }
     sell(t) { this.gears += this.sellValue(t); this.towers.splice(this.towers.indexOf(t), 1); this.emit('sell', { x: t.x, y: t.y, v: this.sellValue(t) }); }
 
