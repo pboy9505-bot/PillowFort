@@ -6,7 +6,7 @@ const OPF = window.OPF;
 function play(li, diff, o = {}) {
   const g = new OPF.Game(li, { diff, perks: o.perks, endless: o.endless });
   const cover = (c, r, R) => { let n = 0; g.routes.forEach(rt => { for (let d = 0.5; d < rt.len; d += 0.25) { const p = rt.at(d); if (Math.hypot(p.x - c - 0.5, p.y - r - 0.5) <= R) n++; } }); return n; };
-  const spots = {}; const best = type => { const R = OPF.TOWERS[type].levels[0].range; let b = null, bs = -1e9; for (let r = 0; r < OPF.ROWS; r++) for (let c = 0; c < OPF.COLS; c++) if (g.canBuild(c, r)) { let s = type === 'bank' ? -cover(c, r, 1.5) - (c + r) * 0.001 : type === 'lamp' ? g.towers.filter(t => Math.hypot(t.c - c, t.r - r) <= R).length : cover(c, r, R); if (s > bs) { bs = s; b = [c, r]; } } return b; };
+  const spots = {}; const best = type => { const R = OPF.TOWERS[type].levels[0].range; let b = null, bs = -1e9; for (let r = 0; r < OPF.ROWS; r++) for (let c = 0; c < OPF.COLS; c++) if (g.canBuild(c, r)) { let s = type === 'bank' ? -cover(c, r, 1.5) - (c + r) * 0.001 : type === 'lamp' || type === 'can' ? g.towers.filter(t => Math.hypot(t.c - c, t.r - r) <= R).length : cover(c, r, R); if (s > bs) { bs = s; b = [c, r]; } } return b; };
   const plan = o.plan || ['sock', 'sock', 'mallow', 'bank', 'corn', 'goo', 'mallow', 'tickle', 'snow', 'lamp', 'boom', 'plane', 'bubble', 'tickle', 'corn', 'duck', 'mallow', 'boom', 'plane', 'tickle', 'boom', 'mallow'].filter(k => g.unlocked(k)).filter(k => !o.only || o.only.includes(k));
   let i = 0, dt = 1 / 30, log = [], think = 0, tn = false;
   const cap = o.endless ? 7200 : 3000;

@@ -2,11 +2,11 @@
    no (private mode, for example) the game still works, it just forgets. */
 (function (OPF) {
   const KEY = 'operation-pillow-fort-save';
-  const fresh = () => ({ v: 1, maps: 12, levels: {}, perks: {}, seen: {}, best: {}, ach: {}, stats: {}, forms: {}, intro: false, tut: false, ended: false, diff: 'classic', music: 0.6, sfx: 0.8, amb: 0.5, song: 'auto', pack: 'toy', voices: true, auto: false, shake: true, lite: false });
+  const fresh = () => ({ v: 1, maps: 12, levels: {}, perks: {}, seen: {}, best: {}, ach: {}, stats: {}, forms: {}, intro: false, tut: false, ended: false, diff: 'classic', music: 0.6, sfx: 0.8, amb: 0.5, song: 'auto', pack: 'garage', club: true, voices: true, auto: false, shake: true, lite: false });
   /* version 3 had 8 rooms. Slide its stars and records to where those rooms sit now */
   const regrow = d => ['levels', 'best'].forEach(k => { const o = d[k] || {}, n = {}; Object.keys(o).forEach(i => { n[{ 4: 5, 5: 6, 6: 7, 7: 11 }[i] || i] = o[i]; }); d[k] = n; });
   let data = fresh();
-  try { const raw = JSON.parse(localStorage.getItem(KEY)); if (raw && raw.v === 1) { data = Object.assign(fresh(), raw); if (!raw.maps) regrow(data); } } catch (e) { /* start fresh */ }
+  try { const raw = JSON.parse(localStorage.getItem(KEY)); if (raw && raw.v === 1) { data = Object.assign(fresh(), raw); if (!raw.maps) regrow(data); if (!raw.club) { data.pack = 'garage'; data.club = true; } /* everyone gets to hear the new recordings once */ } } catch (e) { /* start fresh */ }
   OPF.Save = {
     get d() { return data; },
     put() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* playing without saves */ } },

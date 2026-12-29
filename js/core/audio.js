@@ -1,6 +1,9 @@
-/* SOUND: every note and noise is made live by the browser, so there are no
-   sound files. Browsers only allow sound after the first tap.
-   Songs are in js/data/music.js. This file is the band that plays them. */
+/* SOUND. Browsers only allow sound after the first tap.
+   Songs: real-instrument recordings in assets/music (made by tools/make_music.py).
+   If a recording cannot be loaded, a live computer band plays the same tune
+   from js/data/music.js instead, so there is always music.
+   Effects: the Garage Built pack is recordings from js/data/sounds.js. The
+   other three packs are made live by the browser. */
 (function (OPF) {
   let ac, dst, sfx, mus, amb, drums, echo, room, out, noiseBuf, song = null, state = 'menu', theme = 'yard', override = null, picked = null, step = 0, nextT = 0, ambOn = null, ambT = 0; const last = {}, parsed = {};
   const D = () => OPF.Save.d, HZ = n => 440 * Math.pow(2, (n - 69) / 12), KEYS = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, rnd = (a, b) => a + Math.random() * (b - a), any = (...a) => a[Math.random() * a.length | 0];
@@ -13,15 +16,16 @@
   }
 
   /* ---------- plumbing ---------- */
+  let tape, muffle; /* recorded music goes through its own knob and a "heard through a pillow" filter */
   function setup(ctx) {
     ac = ctx; out = ac.createDynamicsCompressor(); out.threshold.value = -14; out.ratio.value = 5; out.connect(ac.destination); [sfx, mus, amb, drums] = [0, 0, 0, 0].map(() => ac.createGain()); sfx.connect(out); mus.connect(out); amb.connect(out); drums.connect(mus);
     noiseBuf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     /* a small wooden room, and a gentle echo */
     const ir = ac.createBuffer(2, ac.sampleRate * 1.1 | 0, ac.sampleRate); for (let c = 0; c < 2; c++) { const q = ir.getChannelData(c); for (let i = 0; i < q.length; i++) q[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / q.length, 3.2); } room = ac.createConvolver(); room.buffer = ir; const rg = ac.createGain(); rg.gain.value = 0.32; room.connect(rg); rg.connect(mus);
-    echo = ac.createDelay(1); echo.delayTime.value = 0.27; const fb = ac.createGain(), lp = ac.createBiquadFilter(); fb.gain.value = 0.32; lp.frequency.value = 2200; echo.connect(lp); lp.connect(fb); fb.connect(echo); lp.connect(mus); vol(); nextT = ac.currentTime + 0.1;
+    echo = ac.createDelay(1); echo.delayTime.value = 0.27; const fb = ac.createGain(), lp = ac.createBiquadFilter(); fb.gain.value = 0.32; lp.frequency.value = 2200; echo.connect(lp); lp.connect(fb); fb.connect(echo); lp.connect(mus); tape = ac.createGain(); muffle = ac.createBiquadFilter(); muffle.type = 'lowpass'; muffle.frequency.value = 19000; muffle.Q.value = 0.3; tape.connect(muffle); muffle.connect(out); vol(); nextT = ac.currentTime + 0.1; loadPack();
   }
   function init() { if (ac) { if (ac.state === 'suspended' && !document.hidden) ac.resume(); return; } const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; try { setup(new AC()); } catch (e) { ac = null; return; } setInterval(tick, 60); }
-  function vol() { if (!ac) return; sfx.gain.value = D().sfx; mus.gain.value = D().music * 0.42; amb.gain.value = D().amb * 1.5; }
+  function vol() { if (!ac) return; sfx.gain.value = D().sfx; mus.gain.value = D().music * 0.42; tape.gain.value = D().music * 0.62; if (deck && deck.el) deck.el.volume = Math.min(1, D().music * 0.62); amb.gain.value = D().amb * 1.5; }
   function env(t, dur, v, a, to) { const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, v), t + (a || 0.006)); g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(dur, (a || 0.006) + 0.01)); g.connect(to || dst || sfx); return g; }
   function osc(type, f0, f1, t, dur, to) { const o = ac.createOscillator(); o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur); o.connect(to); o.start(t); o.stop(t + dur + 0.03); return o; }
   const now = () => ac.currentTime;
@@ -50,9 +54,28 @@
     if (s.pad && i === 0) c.t.slice(0, 3).forEach(q => { const L = len * p.bar, g = env(t, L * 1.15, 0.05 * v, L * 0.4, mus); osc('triangle', HZ(c.root + 24 + q), HZ(c.root + 24 + q), t, L * 1.15, filt(900, 0.7, g)); });
     const k = (s.soft ? 0.6 : 1) * v; if (hit(s.kick, i)) tone(135, 44, 0.16, 'sine', 0.75 * k, t, drums); if (hit(s.snare, i)) { noise(0.13, 1900, 0.7, (i % 8 === 4 ? 0.42 : 0.17) * k, t, drums); tone(210, 150, 0.07, 'triangle', 0.2 * k, t, drums); } if (hit(s.hat, i)) noise(0.035, 8000, 1, 0.2 * k, t, drums, 'highpass'); if (hit(s.snap, i)) noise(0.05, 2600, 5, 0.9 * k, t, drums); if (hit(s.jingle, i)) { noise(0.06, 9000, 6, (i % 4 ? 0.22 : 0.42) * k, t, drums); }
   }
-  const choose = () => { if (override) return override; if (state === 'menu') return 'snowed'; if (state === 'ending') return 'sunrise'; if (state === 'boss' || state === 'final') return state; const c = D().song; if (c === 'shuffle') return picked || (picked = any(...OPF.SONG_ORDER.slice(0, 16))); return OPF.SONGS[c] ? c : OPF.ROOM_SONG[theme]; };
+  const choose = () => { if (override) return override; if (state === 'menu') return 'bureau'; if (state === 'last') return 'chase'; if (state === 'ending') return 'sunrise'; if (state === 'boss' || state === 'final') return state; const c = D().song; if (c === 'shuffle') return picked || (picked = any(...OPF.SONG_ORDER)); return OPF.SONGS[c] ? c : OPF.ROOM_SONG[theme]; };
+  /* ---------- recorded songs ----------
+     On a website the song is decoded and looped to the exact sample. When the
+     game is opened as a plain file the browser forbids that, so an ordinary
+     audio player is used. deck = what is playing now */
+  const WEB = location.protocol.indexOf('http') === 0, tapes = {}, broken = {}; let deck = null;
+  const url = id => 'assets/music/' + id + '.mp3?v=' + (OPF.VERSION || 1);
+  function getTape(id) { if (tapes[id] || broken[id]) return; tapes[id] = 'loading'; fetch(url(id)).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).then(b => { tapes[id] = b; Object.keys(tapes).forEach(k => { if (k !== id && k !== choose() && tapes[k] !== 'loading' && !(deck && deck.id === k)) delete tapes[k]; }); }).catch(() => { delete tapes[id]; broken[id] = true; }); }
+  function eject(d) { if (!d) return; if (d.el) { const e = d.el; let v = e.volume; const h = setInterval(() => { v -= 0.05; if (v <= 0) { e.pause(); clearInterval(h); } else e.volume = v; }, 40); return; } d.g.gain.cancelScheduledValues(now()); d.g.gain.setTargetAtTime(0, now(), 0.16); d.src.forEach(s => { try { s.stop(now() + 0.9); } catch (e) { /* already over */ } }); }
+  function spin(d, t) { const s = ac.createBufferSource(); s.buffer = tapes[d.id]; s.connect(d.g); s.start(t); d.src = d.src.slice(-1).concat(s); d.next = t + OPF.RECORDINGS[d.id]; }
+  /* true when a recording is handling this song */
+  function record(want) {
+    if (!OPF.RECORDINGS || !OPF.RECORDINGS[want] || broken[want]) { if (deck) { eject(deck); deck = null; } return false; }
+    if (D().music <= 0) { if (deck) { eject(deck); deck = null; } return true; }
+    if (deck && deck.id !== want) { eject(deck); deck = null; }
+    if (WEB) { if (!deck) { const b = tapes[want]; if (!b || b === 'loading') { getTape(want); return true; } deck = { id: want, g: ac.createGain(), src: [] }; deck.g.connect(tape); spin(deck, now() + 0.05); } else if (now() > deck.next - 0.5) spin(deck, Math.max(now(), deck.next)); }
+    else if (!deck) { const e = new window.Audio(url(want).split('?')[0]); e.volume = Math.min(1, D().music * 0.62); e.addEventListener('error', () => { broken[want] = true; }); deck = { id: want, el: e }; const p = e.play(); if (p) p.catch(() => {}); }
+    else if (deck.el.currentTime >= OPF.RECORDINGS[want] - 0.04) { deck.el.currentTime = 0; if (deck.el.paused) deck.el.play().catch(() => {}); }
+    return true;
+  }
   function tick() {
-    if (!ac || ac.state !== 'running') return; const want = choose(); if (want !== song) { song = want; step = 0; nextT = Math.max(nextT, ac.currentTime + 0.08); } if (nextT < ac.currentTime - 0.3) nextT = ac.currentTime + 0.05;
+    if (!ac || ac.state !== 'running') return; const want = choose(); if (record(want)) { song = null; nextT = ac.currentTime + 0.1; air(); return; } if (want !== song) { song = want; step = 0; nextT = Math.max(nextT, ac.currentTime + 0.08); } if (nextT < ac.currentTime - 0.3) nextT = ac.currentTime + 0.05;
     while (nextT < ac.currentTime + 0.2) { const s = OPF.SONGS[song], len = 60 / s.bpm / 4, sw = (s.swing || 0) * len * 2; if (D().music > 0) beat(song, step, nextT + (step % 4 === 2 ? sw : step % 2 ? sw / 2 : 0), len); nextT += len; step++; } air();
   }
 
@@ -112,16 +135,29 @@
       build: () => seq([60, 67, 72], 0.05, 'square', 0.12, 0.06), upgrade: () => seq([60, 64, 67, 72, 76, 79, 84], 0.04, 'square', 0.11, 0.06), sell: () => seq([84, 79, 72], 0.05, 'square', 0.1, 0.06), wave: () => seq([57, 57, 64, 69], 0.09, 'square', 0.13, 0.09), clear: () => seq([72, 76, 79, 84], 0.07, 'square', 0.1, 0.09), boss: () => { for (let i = 0; i < 4; i++) { tone(440, 220, 0.18, 'square', 0.15, now() + i * 0.22); } }, dash: () => tone(80, 900, 0.4, 'square', 0.13), poof: () => { for (let i = 0; i < 6; i++) tone(rnd(300, 1800), 200, 0.04, 'square', 0.09, now() + i * 0.04); }, phase: () => { for (let i = 0; i < 9; i++) tone(200 + i * 110, 200 + i * 110, 0.045, 'square', 0.11, now() + i * 0.045); }, jam: () => { tone(150, 60, 0.28, 'square', 0.19); noise(0.14, 500, 1, 0.3); }, spook: () => tone(500, 1500, 0.09, 'square', 0.09), early: () => seq([79, 84, 91], 0.045, 'square', 0.1, 0.06), award: () => seq([67, 72, 76, 79, 84, 79, 84, 88], 0.07, 'square', 0.13, 0.1), win: () => seq([60, 64, 67, 72, 76, 79, 84, 88], 0.1, 'square', 0.14, 0.14), lose: () => seq([64, 60, 57, 52, 45], 0.16, 'square', 0.15, 0.16)
     }
   };
+  /* ---------- the Garage Built pack: recordings ---------- */
+  const FX = {}, recent = {};
+  function loadPack() {
+    if (!OPF.SOUNDS) return; Object.keys(OPF.SOUNDS).forEach(k => { FX[k] = []; OPF.SOUNDS[k].forEach(b64 => { const raw = atob(b64), u = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) u[i] = raw.charCodeAt(i); ac.decodeAudioData(u.buffer, b => { const d = b.getChannelData(0); let i = 0; while (i < d.length && Math.abs(d[i]) < 0.004) i++; FX[k].push({ b, off: Math.max(0, i / b.sampleRate - 0.002) }); }, () => {}); }); });
+  }
+  /* never the same take twice in a row, and never quite the same pitch */
+  function take(k, a) {
+    const L = FX[k]; if (!L || !L.length) return false; let i = Math.random() * L.length | 0; if (L.length > 1 && i === recent[k]) i = (i + 1) % L.length; recent[k] = i; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = L[i].b; s.playbackRate.value = STEADY[k] ? 1 : rnd(0.94, 1.07); g.gain.value = 1.6;
+    let end = g; if (a && a.pan !== undefined && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = Math.max(-0.7, Math.min(0.7, a.pan)); g.connect(p); end = p; } s.connect(g); end.connect(sfx); s.start(0, L[i].off); return true;
+  }
+  const STEADY = { wave: 1, clear: 1, boss: 1, award: 1, win: 1, lose: 1, phase: 1, upgrade: 1, early: 1, leak: 1, heal: 1, cocoa: 1 }, GAP = { gum: 0.085, kernel: 0.07, gumhit: 0.06, zap: 0.12, pop: 0.06, bonk: 0.06, tickle: 0.25, load: 0.12, foam: 0.1, ring: 0.3, talk: 0.05 };
+  /* the older packs were made before these gadgets, so they borrow a close match */
+  const ALIAS = { gum: 'kernel', gumhit: 'kernel', gumfull: 'upgrade', yoyo: 'swoosh', yohit: 'bonk', yocatch: 'click', beam: 'squirt', zap: 'kernel', jet: 'snow', foam: 'pop', yank: 'thump', plop: 'splotch', reel: 'blow', ring: 'trap', load: '', stamp: 'build' };
   /* play something through its own volume knob, so all effects sit evenly */
   function loud(v, f) { const g = ac.createGain(); g.gain.value = v || 1; g.connect(sfx); dst = g; f(); dst = null; }
   OPF.Audio = {
     init, vol, tick,
-    music(n, th) { if (th) theme = th; if (n === 'battle' && state !== 'battle') picked = null; state = n; }, reshuffle() { if (D().song === 'shuffle') { const o = picked; do picked = any(...OPF.SONG_ORDER.slice(0, 9)); while (picked === o); } },
+    music(n, th) { if (th) theme = th; if (n === 'menu' || n === 'ending') this.heat(true); if (n === 'battle' && state !== 'battle') picked = null; state = n; }, reshuffle() { if (D().song === 'shuffle') { const o = picked; do picked = any(...OPF.SONG_ORDER); while (picked === o); } },
     /* jukebox: hear a song right now, or null to go back to normal */
     preview(id) { override = id; song = null; tick(); }, get playing() { return choose(); },
     /* calm drums between waves, full band when burglars are about */
-    heat(on) { if (ac && heat !== on) { heat = on; drums.gain.setTargetAtTime(on ? 1 : 0.4, ac.currentTime, 0.6); } },
-    play(k, a) { const f = (PACK[D().pack] || PACK.toy)[k] || PACK.toy[k] || base[k]; if (!ac || ac.state !== 'running' || !f || D().sfx <= 0) return; const t = ac.currentTime; if (last[k] && t - last[k] < 0.05) return; last[k] = t; loud((OPF.LOUDNESS[PACK[D().pack] && PACK[D().pack][k] ? D().pack : PACK.toy[k] ? 'toy' : 'base'] || {})[k], () => f(a)); if (k === 'ko' && a && D().voices && (a.D.boss || Math.random() < 0.4) && !(last.yelp && t - last.yelp < 0.25)) { last.yelp = t; loud(4, () => yelp(a.type)); } },
-    yelp: t => { init(); if (ac && ac.state === 'running') loud(4, () => yelp(t)); }, hush(on) { if (ac) on ? ac.suspend() : ac.resume(); }, _test: { setup, beat, parse, I, base, PACK, AIR, yelp }
+    heat(on) { if (ac && heat !== on) { heat = on; drums.gain.setTargetAtTime(on ? 1 : 0.4, ac.currentTime, 0.6); muffle.frequency.setTargetAtTime(on ? 19000 : 1500, ac.currentTime, on ? 0.25 : 0.7); } },
+    play(k, a) { if (!ac || ac.state !== 'running' || D().sfx <= 0) return; const garage = D().pack === 'garage'; if (garage && FX[k] && FX[k].length) { const t = ac.currentTime; if (last[k] && t - last[k] < (GAP[k] || 0.05)) return; last[k] = t; take(k, a); if (k === 'ko' && a && a.D && D().voices && (a.D.boss || Math.random() < 0.45)) loud(4, () => yelp(a.type)); return; } if (!garage && ALIAS[k] !== undefined) k = ALIAS[k]; const f = (PACK[D().pack] || PACK.toy)[k] || PACK.toy[k] || base[k]; if (!ac || ac.state !== 'running' || !f || D().sfx <= 0) return; const t = ac.currentTime; if (last[k] && t - last[k] < 0.05) return; last[k] = t; loud((OPF.LOUDNESS[PACK[D().pack] && PACK[D().pack][k] ? D().pack : PACK.toy[k] ? 'toy' : 'base'] || {})[k], () => f(a)); if (k === 'ko' && a && D().voices && (a.D.boss || Math.random() < 0.4) && !(last.yelp && t - last.yelp < 0.25)) { last.yelp = t; loud(4, () => yelp(a.type)); } },
+    yelp: t => { init(); if (ac && ac.state === 'running') loud(4, () => yelp(t)); }, hush(on) { if (deck && deck.el) on ? deck.el.pause() : deck.el.play().catch(() => {}); if (ac) on ? ac.suspend() : ac.resume(); }, _test: { setup, beat, parse, I, base, PACK, AIR, yelp }
   }; let heat;
 })(window.OPF = window.OPF || {});

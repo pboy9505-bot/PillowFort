@@ -1,5 +1,17 @@
 # Changelog
 
+## 6.0.0 (December 28, 2026)
+**The Past-Bedtime Bureau.** The pillow fort is now the headquarters of a secret club.
+* Story rewritten from start to finish. June is Agent Zipper, Theo is Agent Crumbs, Biscuit is Agent Woof, and somebody called "S." keeps leaving notes. The burglars are the same burglars
+* Every room is now a mission with a code name and a briefing. Every gadget has a silly acronym. Agents earn ranks
+* All 12 gadgets rebuilt in 3D out of junk and duct tape
+* Six new gadgets, each with 3 levels and 2 final forms: Plunger Yoinker, Gumball Blaster, Yo-Yo Cannon, Tin Can Phones, Soda Fizzler and Flashlight Zapper
+* New animation: gadgets wind up, kick back and reload. Cords stretch, beams heat up, soda sprays, floors get messy, and burglars flinch, squash and get dragged
+* All 21 songs re-recorded with real sampled instruments, plus two new ones: Past Bedtime (the new main theme) and Goggles On (final waves). Music sounds muffled between waves, as if heard through a pillow
+* New default sound style, Garage Built, made from real recordings. The three older styles are still in the Jukebox
+* Seven new trophies. The gadget dock hides far-off locked gadgets so the buttons are bigger
+* Saved progress carries over
+
 ## 5.0.0 (December 28, 2026)
 **Chapter 3: Hands Off!** Somebody has emptied every toy box in town.
 * Six new rooms: The Train Station, The Library, The Candy Factory, The Winter Carnival, The Clock Tower and The Museum of Never Played With

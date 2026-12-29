@@ -1,7 +1,14 @@
 # Game design
 
 ## The heart of it
-Clever kids beat silly grown-ups with things from around the house. Nobody is ever hurt. Burglars have **nerve** instead of health, inventions deal **fluster** instead of damage, and a flustered burglar runs home yelling something ridiculous. Keep the humor warm, short and dry.
+Clever kids beat silly grown-ups with things from around the house. Nobody is ever hurt. Burglars have **nerve** instead of health, gadgets deal **fluster** instead of damage, and a flustered burglar runs home yelling something ridiculous. Keep the humor warm, short and dry.
+
+## The Bureau (added in version 6)
+June and Theo run the Past-Bedtime Bureau, a secret club with one rule: grown-ups go to bed, so somebody has to stay up. June is Agent Zipper, Theo is Agent Crumbs, Biscuit is Agent Woof, and Mortimer becomes Agent Slippers after chapter 1. Notes signed "S." turn up all through the game. They are from Grandpa Walt, who was Agent Snooze, badge number 1. Percival Pristine was his partner in 1951.
+
+House style: a crescent moon badge, silly acronyms that really do spell the word, and gadgets built only from things found around a house. This is an original club. Keep it clear of names, numbers and gadgets from any existing show.
+
+The six newest gadgets: the Plunger Yoinker drags burglars back, the Gumball Blaster speeds up as it cranks, the Yo-Yo Cannon hits on the way out and back, Tin Can Phones boost everything they connect, the Soda Fizzler soaks a straight line, and the Flashlight Zapper heats up and spots disguises.
 
 ## Characters
 * **June**, inventor. Goggles, star pajamas, tool belt. Calm, bossy, brilliant.
@@ -33,7 +40,7 @@ Each burglar asks a different question:
 | Potted Plant | Hidden until close | Night-Light |
 | Balloonist | Floats over goo and ducks | Socks, Marshmallows |
 | Coach | Speeds up friends | Aim at him early |
-| Tunnel Tim | Digs under inventions for a moment | Goo, or cover the whole path |
+| Tunnel Tim | Digs under gadgets for a moment | Goo, or cover the whole path |
 | Bubble Wrap Bob | Each hit only pops one bubble | Popcorn, sock gatling |
 | Just One Tall Man | Splits into 3 raccoons | Splash behind him |
 
@@ -41,7 +48,7 @@ Each burglar asks a different question:
 90% of pillows kept is 3 stars, half is 2, any win is 1. A Midnight win adds a moon worth 1 star. That makes 72 stars in all, and the workbench costs 36 to fill, so players choose what to improve and can swap any time.
 
 ## Upgrades
-An invention climbs 3 levels, then takes one of two final forms. Separately, at any time, Power (+20%), Speed (+15%) and Reach (+7%) can each be raised five notches. Prices are in `js/data/towers.js`.
+An gadget climbs 3 levels, then takes one of two final forms. Separately, at any time, Power (+20%), Speed (+15%) and Reach (+7%) can each be raised five notches. Prices are in `js/data/towers.js`.
 
 ## Look
 Toy figures in a dollhouse at night: warm lamps against cold blue snow, rounded shapes, soft shadows. The 3D models are built by code in `js/art3d`. The original flat drawings in `js/art` are the backup for devices without 3D. On upright phones the room itself turns sideways so the board fills the screen.

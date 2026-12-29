@@ -1,0 +1,13 @@
+AUDIO CREDITS
+
+Music: original tunes written for this game. Recorded by tools/make_music.py
+with FluidSynth and the FluidR3 GM soundfont.
+  FluidR3 GM, copyright (c) 2000-2002, 2008 Frank Wen. Released under the MIT license:
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files, to deal in the software
+  without restriction, provided this notice is included. The software is
+  provided "as is", without warranty of any kind.
+
+Sound effects ("Garage Built"): mixed by tools/make_sounds.py from CC0 (public
+domain) recordings by Kenney (kenney.nl) and contributors to OpenGameArt.org
+and Freesound.org, via the npm package game-sound-effects.

@@ -3,7 +3,8 @@
    All positions are in floor tiles. */
 (function (OPF) {
   const hyp = Math.hypot;
-  let uid = 1; const TICK = { tick: true }, PIERCE = { pierce: true };
+  let uid = 1; const NOTALK = { can: 1, lamp: 1, bank: 1 };
+  const TICK = { tick: true }, PIERCE = { pierce: true }, PTICK = { tick: true, pierce: true };
 
   class Route {
     constructor(pts) {
@@ -49,7 +50,7 @@
       this.routes = this.level.paths.map(p => new Route(p));
       this.waves = this.level.waves.map(OPF.parseWave);
       this.wave = 0; this.spawns = []; this.t = 0; this.over = null;
-      this.enemies = []; this.towers = []; this.shots = []; this.puddles = []; this.ducks = []; this.dogs = [];
+      this.enemies = []; this.towers = []; this.yoyos = []; this.links = []; this.shots = []; this.puddles = []; this.ducks = []; this.dogs = [];
       this.waveLeft = {}; this.events = []; this.cocoaT = 0; this.kos = 0;
       this.cd = { pillow: 0, dog: 0, cocoa: 0 };
       this.unlock = o.unlock === undefined ? li : o.unlock;
@@ -75,7 +76,7 @@
     tuned(t, k) { return 1 + OPF.TUNES[k].step * t.tune[k]; }
     tuneCost(t, k) { if (!this.dials(t).includes(k)) return null; const n = t.tune[k], p = OPF.TUNES[k].price; if (n >= p.length) return null; return Math.round(OPF.TOWERS[t.type].levels[0].cost * p[n] * (1 - 0.05 * this.pk('bargain'))); }
     tuneUp(t, k) { const c = this.tuneCost(t, k); if (c === null || this.gears < c) return false; this.gears -= c; t.spent += c; t.tune[k]++; this.emit('upgrade', { x: t.x, y: t.y }); return true; }
-    range(t) { return this.stats(t).range * (1 + 0.04 * this.pk('scope')) * this.tuned(t, 'reach'); }
+    range(t) { return this.stats(t).range * (1 + 0.04 * this.pk('scope')) * this.tuned(t, 'reach') * (1 + (t.bg || 0)); }
     upCost(t, br) {
       const d = OPF.TOWERS[t.type]; if (t.branch) return null;
       const s = t.lv < 3 ? d.levels[t.lv] : d[br]; if (!s) return null;
@@ -85,7 +86,7 @@
       const cost = OPF.TOWERS[type].levels[0].cost;
       if (this.over || !this.unlocked(type) || this.gears < cost || !this.canBuild(c, r)) return null;
       this.gears -= cost;
-      const t = { id: uid++, type, c, r, x: c + 0.5, y: r + 0.5, lv: 1, branch: null, tune: { power: 0, speed: 0, reach: 0 }, cool: 0.2, mode: type === 'plane' ? 'strong' : 'first', spent: cost, aim: 0, kick: 0, jam: 0, ramp: {}, targets: [], beat: 0, dealt: 0 };
+      const t = { id: uid++, type, c, r, x: c + 0.5, y: r + 0.5, lv: 1, branch: null, tune: { power: 0, speed: 0, reach: 0 }, cool: 0.2, mode: type === 'plane' || type === 'beam' ? 'strong' : 'first', spent: cost, aim: 0, kick: 0, jam: 0, ramp: {}, targets: [], beat: 0, dealt: 0, bd: 0, br: 0, bg: 0, spin: 0, jets: [], jetT: 0 };
       this.towers.push(t); this.emit('build', { x: t.x, y: t.y }); return t;
     }
     upgrade(t, br) {
@@ -190,10 +191,10 @@
     update(dt) {
       if (this.over) return;
       this.t += dt;
-      for (const k in this.cd) this.cd[k] = Math.max(0, this.cd[k] - dt);
+      const favor = this.towers.reduce((m, t) => t.type === 'can' && t.jam <= 0 ? Math.max(m, this.stats(t).help || 0) : m, 0); for (const k in this.cd) this.cd[k] = Math.max(0, this.cd[k] - dt * (1 + favor));
       this.cocoaT = Math.max(0, this.cocoaT - dt);
       while (this.spawns.length && this.spawns[0].t <= this.t) { const s = this.spawns.shift(); const e = this.spawn(s.type, s.path, 0, s.wave); if (e.D.boss) this.emit('boss', { e }); }
-      this.tickPuddles(dt); this.tickBuffs(); this.tickEnemies(dt); this.tickTowers(dt); this.tickShots(dt); this.tickWalkers(dt);
+      this.tickPuddles(dt); this.tickBuffs(); this.tickCans(); this.tickEnemies(dt); this.tickTowers(dt); this.tickShots(dt); this.tickWalkers(dt);
       this.enemies = this.enemies.filter(e => !e.gone);
       if (this.pillows <= 0) { this.pillows = 0; this.over = 'lose'; this.emit('lose', {}); }
       else if (this.pendingWin) { this.over = 'win'; this.emit('win', {}); }
@@ -211,19 +212,27 @@
       this.puddles = this.puddles.filter(p => p.t < p.dur);
     }
     tickBuffs() {
-      for (const t of this.towers) { t.bd = 0; t.br = 0; }
+      for (const t of this.towers) { t.bd = 0; t.br = 0; t.bg = 0; } this.links = [];
       for (const L of this.towers) if (L.type === 'bank' && this.stats(L).gold) { const R = this.range(L), v = this.stats(L).gold; for (const e of this.enemies) if (hyp(e.x - L.x, e.y - L.y) <= R) { e.goldT = 0.5; e.goldV = v; } } else if (L.type === 'lamp' && L.jam <= 0) {
         const s = this.stats(L), R = this.range(L);
         for (const t of this.towers) if (t !== L && hyp(t.x - L.x, t.y - L.y) <= R) { t.bd = Math.max(t.bd, s.buffD * this.tuned(L, 'power')); t.br = Math.max(t.br, s.buffR * this.tuned(L, 'speed')); }
         for (const e of this.enemies) if (hyp(e.x - L.x, e.y - L.y) <= R) { e.seen = 0.5; if (s.slow) e.slow = Math.max(e.slow, s.slow); if (s.gold) { e.goldT = 0.5; e.goldV = s.gold; } }
       }
     }
+    /* tin can phones: a string to every fighting gadget in reach. Lines do not stack, the best one counts */
+    tickCans() {
+      for (const L of this.towers) if (L.type === 'can' && L.jam <= 0) {
+        const s = this.stats(L), R = s.range * (1 + 0.04 * this.pk('scope')) * this.tuned(L, 'reach'), on = this.towers.filter(t => t !== L && !NOTALK[t.type] && hyp(t.x - L.x, t.y - L.y) <= R);
+        for (const t of on) { t.bg = Math.max(t.bg, s.buffG); t.cr = Math.max(t.cr || 0, s.buffR * this.tuned(L, 'speed')); if (s.each) t.ce = Math.max(t.ce || 0, s.each * Math.min(8, on.length)); this.links.push([L, t]); }
+      }
+      for (const t of this.towers) { t.br += t.cr || 0; t.bd += t.ce || 0; t.cr = t.ce = 0; }
+    }
     tickEnemies(dt) {
       const coaches = this.enemies.filter(e => e.D.cheer);
       for (const e of this.enemies) {
         if (e.gone) continue;
         const D = e.D;
-        ['hold', 'stun', 'root', 'slowT', 'vulnT', 'dotT', 'seen', 'vanish', 'shield', 'hurt', 'goldT', 'dash', 'ice'].forEach(k => { if (e[k] > 0) e[k] -= dt; });
+        ['lit', 'hold', 'stun', 'root', 'slowT', 'vulnT', 'dotT', 'seen', 'vanish', 'shield', 'hurt', 'goldT', 'dash', 'ice'].forEach(k => { if (e[k] > 0) e[k] -= dt; });
         if (e.dotT > 0) { this.hurt(e, e.dotV * dt, e.dotS, TICK); if (e.gone) continue; }
         let sp = D.speed * (1 - Math.min(0.75, e.slow));
         e.hyped = coaches.some(c => c !== e && hyp(c.x - e.x, c.y - e.y) < 1.7);
@@ -245,7 +254,7 @@
           for (let i = 0; i < 6; i++) { this.waveLeft[e.wave]++; this.spawn(i % 2 ? 'raccoon' : 'scoot', e.path, Math.max(0.1, e.d - 0.4 - i * 0.35), e.wave); }
         }
         e.stop = e.hold > 0 || e.stun > 0 || e.root > 0 || e.shield > 0;
-        if (!e.stop) e.d += sp * dt; e.sp = e.stop ? 0 : sp;
+        if (e.drag > 0) { const m = Math.min(e.drag, 6.5 * dt); e.drag -= m; e.d = Math.max(0.2, e.d - m); e.stop = true; } else if (!e.stop) e.d += sp * dt; e.sp = e.stop ? 0 : sp;
         this.place(e);
         if (e.d >= this.routes[e.path].len) {
           e.gone = true; const n = Math.min(this.pillows, D.steals); this.pillows -= n; this.emit('leak', { x: e.x, y: e.y, n }); this.left(e);
@@ -268,8 +277,14 @@
       for (const t of this.towers) {
         if (t.kick > 0) t.kick = Math.max(0, t.kick - dt * 4);
         if (t.jam > 0) { t.jam -= dt; t.targets = []; continue; }
-        const s = this.stats(t), R = this.range(t); if (t.type === 'lamp' || t.type === 'bank') continue;
+        const s = this.stats(t), R = this.range(t); if (NOTALK[t.type]) continue; if (t.jetT > 0) t.jetT -= dt;
         const D = s.dmg * boost * (1 + t.bd) * this.tuned(t, 'power'), hurry = (1 + t.br) * this.tuned(t, 'speed') * (this.cocoaT > 0 ? 1.6 : 1);
+        if (t.type === 'beam') { /* hold the light on them */
+          const L = this.pick(t, this.inRange(t, R)), keep = []; for (const e of t.targets.filter(e => L.includes(e)).concat(L)) if (!keep.includes(e) && keep.length < (s.multi || 1)) keep.push(e);
+          const ramp = {}; for (const e of keep) { const q = Math.min(1, (t.ramp[e.id] || 0) + dt / 2.6 * hurry); ramp[e.id] = q; e.seen = 0.5; e.lit = 0.1; this.hurt(e, D * hurry * (1 + (s.ramp - 1) * q) * dt, t, s.pierce ? PTICK : TICK); }
+          if (keep.length && !t.targets.length) this.emit('beam', { x: t.x, y: t.y, by: t }); t.ramp = ramp; t.targets = keep.filter(e => !e.gone); if (keep[0]) { t.tx = keep[0].x; t.ty = keep[0].y; }
+          if (keep.length && (t.cool -= dt) <= 0) { t.cool = 0.35; this.emit('zap', { x: keep[0].x, y: keep[0].y }); } continue;
+        }
         if (t.type === 'tickle') {
           const L = this.pick(t, this.inRange(t, R)); const keep = [];
           const cur = t.targets.filter(e => L.includes(e)); for (const e of cur.concat(L)) if (!keep.includes(e) && keep.length < (s.multi || 1)) keep.push(e);
@@ -279,43 +294,56 @@
           if (keep.length && (t.cool -= dt) <= 0) { t.cool = 0.5; this.emit('tickle', { x: keep[0].x, y: keep[0].y }); }
           continue;
         }
+        if (t.type === 'gum') t.spin = Math.max(0, t.spin - dt * 0.5);
         t.cool -= dt * hurry; if (t.cool > 0) continue;
         let L;
         if (t.type === 'duck') {
           let best = null; this.routes.forEach((rt, i) => { const d = rt.near(t.x, t.y, R); if (d !== null && this.enemies.some(e => e.path === i && !e.D.fly && e.d < d + 0.6 && e.d > d - s.reach)) { if (!best || Math.random() < 0.5) best = { i, d }; } });
           if (!best) continue;
           for (let i = 0; i < (s.multi || 1); i++) this.ducks.push({ path: best.i, d: best.d + 0.35 * i, end: Math.max(0.2, best.d - s.reach), bumps: s.bumps, dmg: D, big: s.big, knock: s.knock, hit: {}, src: t, x: t.x, y: t.y, born: 0, fx: t.x, fy: t.y });
-          t.cool = 1 / s.rate; t.kick = 1; this.emit('quack', { x: t.x, y: t.y }); continue;
+          t.cool = 1 / s.rate; t.kick = 1; t.max = t.cool; this.emit('quack', { x: t.x, y: t.y, by: t }); continue;
         }
         L = this.inRange(t, R);
         if (t.type === 'bubble') L = L.filter(e => e.hold <= 0 && !(e.bubCd > this.t));
         if (t.type === 'goo') L = L.filter(e => !e.D.fly && !e.D.dry);
         if (!L.length) continue;
-        L = this.pick(t, L); const e = L[0]; t.tx = e.x; t.ty = e.y; t.kick = 1; t.cool = 1 / s.rate;
+        L = this.pick(t, L); const e = L[0]; t.tx = e.x; t.ty = e.y; t.kick = 1; t.cool = t.max = 1 / s.rate;
         if (t.type === 'boom') {
           t.beat++; const drop = s.knock && t.beat % 4 === 0; this.emit(drop ? 'drop' : 'beat', { x: t.x, y: t.y, r: R });
           for (const q of L) { this.hurt(q, D * (drop ? 1.6 : 1), t, s); if (!q.gone) { if (s.slow) { q.slowV = s.slow * (q.D.boss ? 0.6 : 1); q.slowT = s.slowT; } if (drop) this.push(q, s.knock); } }
+        } else if (t.type === 'gum') { /* spins up from a third of full speed */
+          t.spin = Math.min(1, t.spin + 0.09); t.cool = 1 / (s.rate * (0.35 + 0.65 * t.spin)); if (t.spin >= 1 && !t.full) { t.full = true; this.emit('gumfull', { x: t.x, y: t.y, by: t }); } else if (t.spin < 0.5) t.full = false;
+          this.shots.push({ kind: 'gum', x: t.x, y: t.y - 0.4, e, sp: 9.5, dmg: D, s, src: t, i: t.beat++, left: s.bounce || 0, hit: {} }); this.emit('gum', { x: t.x, y: t.y, by: t, i: t.beat });
+        } else if (t.type === 'yank') {
+          const fresh = L.filter(q => !(q.yankCd > this.t) && !(q.drag > 0)); if (!fresh.length) { t.cool = 0.2; t.kick = 0; continue; }
+          for (const q of fresh.slice(0, s.multi || 1)) { q.yankCd = this.t + 1; this.shots.push({ kind: 'yank', x: t.x, y: t.y - 0.4, e: q, sp: 12, dmg: D, s, src: t }); } this.emit('yank', { x: t.x, y: t.y, by: t });
+        } else if (t.type === 'yoyo') {
+          this.yoyos.push({ src: t, a: Math.atan2(e.y - t.y, e.x - t.x), d: 0, out: true, R, dmg: D, s, hit: {}, x: t.x, y: t.y, t: 0, spin: 0 }); t.cool = t.max = Math.max(1 / s.rate, s.walk ? 1.9 : 1.2); this.emit('yoyo', { x: t.x, y: t.y, by: t });
+        } else if (t.type === 'fizz') {
+          t.jets = []; const wet = new Set(), aims = []; for (const q of L) { const a = Math.atan2(q.y - t.y, q.x - t.x); if (aims.length < (s.multi || 1) && !aims.some(b => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b))) < 0.3)) aims.push(a); }
+          for (const a of aims) { t.jets.push({ a, len: R + 0.2 }); const cx = Math.cos(a), cy = Math.sin(a); for (const q of this.enemies) { if (q.gone || q.vanish > 0) continue; const u = (q.x - t.x) * cx + (q.y - t.y) * cy, v = Math.abs((q.y - t.y) * cx - (q.x - t.x) * cy); if (u > 0 && u < R + 0.3 && v < s.wide) { this.hurt(q, D, t); if (!q.gone) q.drag = Math.max(q.drag || 0, s.knock * (q.D.boss ? 0.25 : 1)); wet.add(q.id); this.emit('foam', { x: q.x, y: q.y }); } } }
+          t.jetT = 0.42; this.emit('jet', { x: t.x, y: t.y, by: t, n: wet.size });
         } else if (t.type === 'sock') {
-          this.shots.push({ kind: 'sock', x: t.x, y: t.y - 0.3, e, sp: 9, dmg: D, s, src: t, stink: !!s.stink }); this.emit('sling', { x: t.x, y: t.y });
+          this.shots.push({ kind: 'sock', x: t.x, y: t.y - 0.3, e, sp: 9, dmg: D, s, src: t, stink: !!s.stink }); this.emit('sling', { x: t.x, y: t.y, by: t });
         } else if (t.type === 'mallow') {
           const n = s.multi || 1;
           for (let i = 0; i < n; i++) {
             const q = L[Math.min(i, L.length - 1)], T = 0.7 + i * 0.1, lead = this.routes[q.path].at(Math.min(this.routes[q.path].len, q.d + (q.sp || 0) * T * 0.9));
             const j = i && L.length <= i ? 0.35 : 0; this.shots.push({ kind: 'mallow', sx: t.x, sy: t.y - 0.4, x: t.x, y: t.y, tx: lead.x + (i === 1 ? j : -j), ty: lead.y, t: 0, T, dmg: D, r: s.splash, s, src: t, big: !!s.slow });
           }
-          this.emit('thump', { x: t.x, y: t.y });
+          this.emit('thump', { x: t.x, y: t.y, by: t });
         } else if (t.type === 'goo') {
           const T = 0.5, lead = this.routes[e.path].at(Math.min(this.routes[e.path].len, e.d + (e.sp || 0) * T + 0.25));
-          this.shots.push({ kind: 'goo', sx: t.x, sy: t.y - 0.5, x: t.x, y: t.y, tx: lead.x, ty: lead.y, t: 0, T, dmg: D, s, src: t, fizz: t.branch === 'B', glue: t.branch === 'A' }); this.emit('squirt', { x: t.x, y: t.y });
+          this.shots.push({ kind: 'goo', sx: t.x, sy: t.y - 0.5, x: t.x, y: t.y, tx: lead.x, ty: lead.y, t: 0, T, dmg: D, s, src: t, fizz: t.branch === 'B', glue: t.branch === 'A' }); this.emit('squirt', { x: t.x, y: t.y, by: t });
         } else if (t.type === 'snow') {
-          const T = 0.38, lead = this.routes[e.path].at(Math.min(this.routes[e.path].len, e.d + (e.sp || 0) * T)); this.shots.push({ kind: 'snowball', sx: t.x, sy: t.y - 0.4, x: t.x, y: t.y, tx: lead.x, ty: lead.y, t: 0, T, dmg: D, r: s.splash, s, src: t, big: s.splash > 1 }); this.emit('snow', { x: t.x, y: t.y });
+          const T = 0.38, lead = this.routes[e.path].at(Math.min(this.routes[e.path].len, e.d + (e.sp || 0) * T)); this.shots.push({ kind: 'snowball', sx: t.x, sy: t.y - 0.4, x: t.x, y: t.y, tx: lead.x, ty: lead.y, t: 0, T, dmg: D, r: s.splash, s, src: t, big: s.splash > 1 }); this.emit('snow', { x: t.x, y: t.y, by: t });
         } else if (t.type === 'plane') {
-          for (const q of L.slice(0, s.multi || 1)) this.shots.push({ kind: s.blast ? 'dragon' : 'plane', x: t.x, y: t.y - 0.4, e: q, sp: 7.5, dmg: D, s, src: t }); this.emit('swoosh', { x: t.x, y: t.y });
+          for (const q of L.slice(0, s.multi || 1)) this.shots.push({ kind: s.blast ? 'dragon' : 'plane', x: t.x, y: t.y - 0.4, e: q, sp: 7.5, dmg: D, s, src: t }); this.emit('swoosh', { x: t.x, y: t.y, by: t });
         } else if (t.type === 'corn') {
-          for (let i = 0; i < s.burst; i++) this.shots.push({ kind: 'kernel', x: t.x, y: t.y - 0.4, e: L[i % L.length], sp: 6 + (i * 37 % 10) * 0.35, dmg: D, s, src: t, caramel: !!s.slow, i }); this.emit('corn', { x: t.x, y: t.y });
+          for (let i = 0; i < s.burst; i++) this.shots.push({ kind: 'kernel', x: t.x, y: t.y - 0.4, e: L[i % L.length], sp: 6 + (i * 37 % 10) * 0.35, dmg: D, s, src: t, caramel: !!s.slow, i }); this.emit('corn', { x: t.x, y: t.y, by: t });
         } else if (t.type === 'bubble') {
           for (const q of L.slice(0, s.multi || 1)) this.shots.push({ kind: 'bubble', x: t.x, y: t.y - 0.3, e: q, sp: 5, dmg: D, s, src: t });
-          this.emit('blow', { x: t.x, y: t.y });
+          this.emit('blow', { x: t.x, y: t.y, by: t });
         }
       }
     }
@@ -346,6 +374,11 @@
           if (p.kind === 'sock') {
             if (p.s.stink) { e.dotT = p.s.stinkT; e.dotV = p.s.stink; e.dotS = p.src; e.vulnT = p.s.stinkT; e.vulnV = p.s.vuln; }
             this.emit('bonk', { x: e.x, y: e.y, stink: p.stink }); this.hurt(e, p.dmg, p.src);
+          } else if (p.kind === 'gum') {
+            this.emit('gumhit', { x: e.x, y: e.y, i: p.i }); this.hurt(e, p.dmg, p.src, p.s.pierce ? PIERCE : undefined); p.hit[e.id] = 1;
+            if (p.left > 0) { let n = null, nd = 1.7; for (const q of this.enemies) if (!q.gone && !p.hit[q.id] && q.vanish <= 0) { const d = hyp(q.x - e.x, q.y - e.y); if (d < nd) { nd = d; n = q; } } if (n) { p.left--; p.e = n; p.done = false; } }
+          } else if (p.kind === 'yank') {
+            this.emit('plop', { x: e.x, y: e.y }); this.hurt(e, p.dmg, p.src); if (!e.gone && e.shield <= 0) { e.drag = p.s.pull * (e.D.boss ? 0.2 : 1); e.yankCd = this.t + 4.5; e.yankBy = p.src; if (p.s.stun) e.stun = Math.max(e.stun, p.s.stun * (e.D.boss ? 0.3 : 1) + 0.5); this.emit('reel', { x: p.src.x, y: p.src.y }); }
           } else if (p.kind === 'kernel') { this.hurt(e, p.dmg, p.src); if (p.s.slow && !e.gone) { e.slowV = p.s.slow * (e.D.boss ? 0.6 : 1); e.slowT = p.s.slowT; } this.emit('kernel', { x: e.x, y: e.y });
           } else if (p.kind === 'plane' || p.kind === 'dragon') { this.emit('zip', { x: e.x, y: e.y, r: p.s.blast }); if (p.s.blast) { for (const q of this.enemies) if (!q.gone && hyp(q.x - e.x, q.y - e.y) < p.s.blast) this.hurt(q, q === e ? p.dmg : p.dmg * 0.6, p.src, PIERCE); } else this.hurt(e, p.dmg, p.src, PIERCE);
           } else {
@@ -356,6 +389,19 @@
       this.shots = this.shots.filter(p => !p.done);
     }
     tickWalkers(dt) {
+      for (const y of this.yoyos) { /* out, a little pause, and back again */
+        const t = y.src, s = y.s; if (!this.towers.includes(t)) { y.done = true; continue; } y.t += dt;
+        if (s.orbit) { const k = y.t / 1.05; y.d = y.R * 0.82 * Math.min(1, k * 5, (1 - k) * 5 + 0.05); y.x = t.x + Math.cos(y.a + k * Math.PI * 2) * y.d; y.y = t.y + Math.sin(y.a + k * Math.PI * 2) * y.d; if (k >= 1) y.done = true; }
+        else {
+          if (y.out) { y.d += 6.5 * dt * Math.max(0.35, 1 - y.d / y.R * 0.6); if (y.d >= y.R) { y.d = y.R; y.out = false; y.hold = s.walk || 0; y.hit = {}; } }
+          else if (y.hold > 0) { y.hold -= dt; if ((y.bite = (y.bite || 0) - dt) <= 0) { y.bite = 0.3; y.hit = {}; } if (y.hold <= 0) y.hit = {}; }
+          else { y.d -= 7 * dt; if (y.d <= 0.15) y.done = true; }
+          y.x = t.x + Math.cos(y.a) * y.d; y.y = t.y + Math.sin(y.a) * y.d;
+        }
+        t.tx = y.x; t.ty = y.y; if (y.done) { t.kick = 0.7; this.emit('yocatch', { x: t.x, y: t.y, by: t }); }
+        for (const e of this.enemies) if (!e.gone && e.vanish <= 0 && !y.hit[e.id] && hyp(e.x - y.x, e.y - y.y) < 0.5) { y.hit[e.id] = 1; this.hurt(e, y.dmg * (y.hold > 0 ? 0.45 : 1), t); this.emit('yohit', { x: e.x, y: e.y }); }
+      }
+      this.yoyos = this.yoyos.filter(y => !y.done);
       for (const k of this.ducks) {
         k.born += dt; k.d -= (k.big ? 1 : 1.3) * dt; const p = this.routes[k.path].at(Math.max(0, k.d)), q = Math.min(1, k.born / 0.35);
         k.x = k.fx + (p.x - k.fx) * q; k.y = k.fy + (p.y - k.fy) * q; k.dx = -p.dx; k.dy = -p.dy;

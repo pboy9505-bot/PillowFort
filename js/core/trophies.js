@@ -19,12 +19,13 @@
     test(on, G) { const r = T.facts(G); for (const a of LIST) if (a.on === on && !S.d.ach[a.id] && a.check(r)) award(a); },
     on(e, G) {
       switch (e.k) {
-        case 'ko': T.add('ko'); if (e.e.type === 'raccoon') T.add('coon'); if (e.e.type === 'medic' || e.e.type === 'windup') T.add(e.e.type); if (e.e.D.boss && e.e.last === 'tickle') T.add('bossTickle'); break;
+        case 'ko': T.add('ko'); if (e.e.type === 'raccoon') T.add('coon'); if (e.e.type === 'medic' || e.e.type === 'windup') T.add(e.e.type); if (e.e.D.boss && e.e.last === 'tickle') T.add('bossTickle'); if (e.e.D.boss && e.e.last === 'beam') T.add('bossBeam'); break;
+        case 'plop': T.add('yoink'); break; case 'gumhit': T.add('gum'); break; case 'yohit': T.add('yoyo'); break; case 'jet': T.best('soda', e.n || 0); break;
         case 'early': T.add('early'); break; case 'spook': T.add('dog'); break; case 'bump': T.add('duck'); break; case 'trap': T.add('bubble'); break; case 'ice': T.add('ice'); break; case 'kernel': T.add('corn'); break; case 'coins': T.add('pig', e.v); break; case 'zip': T.add('plane'); break;
         case 'dog': case 'cocoa': G.helped = true; break; case 'flump': G.helped = true; T.best('flump', e.n || 0); break;
         case 'build': G.built = (G.built || 0) + 1; G.used = G.used || {}; G.towers.forEach(t => { G.used[t.type] = 1; }); T.test('build', G); break;
         case 'upgrade': G.towers.forEach(t => { if (t.branch && !t.counted) { t.counted = 1; S.d.forms[t.type + t.branch] = 1; T.add('forms'); } }); T.test('build', G); break;
-        case 'win': if (!G.endless) T.test('win', G); T.save(); break; case 'lose': if (!G.endless) T.add('lost'); T.save(); break; case 'clear': T.save(); break;
+        case 'win': if (!G.endless) T.test('win', G); T.save(); break; case 'lose': if (!G.endless) T.add('lost'); T.save(); break; case 'clear': T.save(); break; case 'wave': G.towers.forEach(t => { if (t.type === 'can') T.best('line', G.links.filter(l => l[0] === t).length); }); break;
       }
     }
   };

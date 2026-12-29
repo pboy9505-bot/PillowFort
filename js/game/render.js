@@ -122,7 +122,14 @@
       if (e.hp < e.max && !boss) { const w = 44, k = e.hp / e.max; R(g, q.x - w / 2 - 2, y - hh - 6, w + 4, 9, 4.5, INK); R(g, q.x - w / 2, y - hh - 4, Math.max(4, w * k), 5, 2.5, k > 0.5 ? '#7fe06a' : k > 0.25 ? '#ffd35c' : '#ff7a6b'); }
     }
     shots(g, G, t) {
+      /* the newer gadgets, drawn simply: strings, beams, jets and yo-yos */
+      const line = (x0, y0, x1, y1, c, w) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); }, dot = (x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill(); g.strokeStyle = '#2b2540'; g.lineWidth = 2; g.stroke(); };
+      for (const [a, b] of G.links) { const p = this.m(a.x, a.y), q = this.m(b.x, b.y); line(p.x, p.y - 40, q.x, q.y - 26, 'rgba(255,255,255,.7)', 2); }
+      for (const y of G.yoyos) { const p = this.m(y.src.x, y.src.y), q = this.m(y.x, y.y); line(p.x, p.y - 30, q.x, q.y - 14, '#fff', 2); dot(q.x, q.y - 14, 12, '#ea3842'); }
+      for (const w of G.towers) { const p = this.m(w.x, w.y); if (w.type === 'beam' && w.jam <= 0) w.targets.forEach(e => { if (e.gone) return; const q = this.m(e.x, e.y); line(p.x, p.y - 28, q.x, q.y - 18, 'rgba(255,220,90,.75)', 5 + 9 * (w.ramp[e.id] || 0)); }); if (w.type === 'fizz' && w.jetT > 0) w.jets.forEach(j => { const q = this.m(w.x + Math.cos(j.a) * j.len, w.y + Math.sin(j.a) * j.len); line(p.x, p.y - 22, q.x, q.y - 14, 'rgba(240,180,110,.75)', 26); line(p.x, p.y - 22, q.x, q.y - 14, 'rgba(255,248,230,.8)', 10); }); }
+      for (const e of G.enemies) if (e.drag > 0 && e.yankBy) { const p = this.m(e.yankBy.x, e.yankBy.y), q = this.m(e.x, e.y); line(p.x, p.y - 26, q.x, q.y - 22, '#ff5a8a', 4); dot(q.x, q.y - 22, 9, '#ea3842'); }
       for (const p of G.shots) {
+        if (p.kind === 'gum' && !p.T) { const q = this.m(p.x, p.y); dot(q.x, q.y - 14, 6, ['#ff5a5a', '#ffd84a', '#5fe07a', '#5fc8ff', '#ff8fd0', '#fff'][p.i % 6]); continue; } if (p.kind === 'yank') { const a = this.m(p.src.x, p.src.y), q = this.m(p.x, p.y); line(a.x, a.y - 26, q.x, q.y - 14, '#ff5a8a', 4); dot(q.x, q.y - 14, 9, '#ea3842'); continue; }
         if (p.kind === 'pillows') { const q = this.m(p.tx, p.ty), k = p.t / p.T; E(g, q.x, q.y, p.r * S * k, p.r * S * k, 'rgba(40,20,70,.22)'); for (let i = 0; i < 9; i++) D.pillow(g, q.x + Math.cos(i * 2.4) * (i * 9), q.y + Math.sin(i * 2.4) * (i * 6) - (1 - k) * (520 + i * 46), 1.15, ['#8fd0f0', '#ffd35c', '#ff9fc4', '#b8a0ff', '#fff'][i % 5], t * 5 + i, '#fff'); continue; }
         const q = this.m(p.x, p.y);
         if (p.T) { /* arcs: the shadow slides on the floor while the thing flies above it */ const a = this.m(p.sx, p.sy), b = this.m(p.tx, p.ty), k = Math.min(1, p.t / p.T), h = Math.sin(k * Math.PI) * (p.kind === 'mallow' ? 120 : 64), x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k; D.shadow(g, x, y + 6, 10, 5, 0.2);
