@@ -6,9 +6,34 @@ Clever kids beat silly grown-ups with things from around the house. Nobody is ev
 ## The Bureau (added in version 6)
 June and Theo run the Past-Bedtime Bureau, a secret club with one rule: grown-ups go to bed, so somebody has to stay up. June is Agent Zipper, Theo is Agent Crumbs, Biscuit is Agent Woof, and Mortimer becomes Agent Slippers after chapter 1. Notes signed "S." turn up all through the game. They are from Grandpa Walt, who was Agent Snooze, badge number 1. Percival Pristine was his partner in 1951.
 
-House style: a crescent moon badge, silly acronyms that really do spell the word, and gadgets built only from things found around a house. This is an original club. Keep it clear of names, numbers and gadgets from any existing show.
+House style: a crescent moon badge, silly acronyms that really do spell the word, and gadgets built only from things found around a house.
 
-The six newest gadgets: the Plunger Yoinker drags burglars back, the Gumball Blaster speeds up as it cranks, the Yo-Yo Cannon hits on the way out and back, Tin Can Phones boost everything they connect, the Soda Fizzler soaks a straight line, and the Flashlight Zapper heats up and spots disguises.
+**The gadget rule:** one oversized household object you can name from across the room, doing one big silly move. If a design needs a second look to understand, start over. No piles of small parts.
+
+| Gadget | The object | The move |
+| --- | --- | --- |
+| Sock Slinger | Leaf blower and mailing tube | Kicks back and fires |
+| Marshmallow Toaster | Toaster | Lever drops, DING, up they go |
+| Slime Soaker | Water blaster | Pumps, then sprays |
+| Bubble Tuba | Garden hose tuba | The horn swells and blows |
+| Popcorn Volcano | Science fair volcano | Rumbles and erupts |
+| Tickle-in-the-Box | Jack-in-the-box | The head springs out on a coil |
+| Firefly Jar | Pickle jar | Fireflies drift and glow |
+| Plunger Fishing Rod | Fishing rod | Casts, hooks, reels |
+| Pot Lid Monkey | Sock monkey | Crashes two lids |
+| Blizzard Fridge | Fridge | The door flies open |
+| Gumball Mixer | Kitchen mixer | Beaters spin up |
+| Mama Duck | Rubber duck | A duckling marches out of the hatch |
+| Lemonade Stand | Lemonade stand | Coins jump after each wave |
+| Stapler Airways | Stapler | CHOMP |
+| Yo-Yo Cycle | Bicycle fork and yo-yo | Rolls out and back on a string |
+| The Hotline | Rotary telephone | Rings and rattles |
+| Soda Straw Cannon | Paper cup and straw | Swells, squashes, sprays |
+| Saturday Morning Zapper | Television | Sparks jump between the antennas |
+
+ This is an original club. Keep it clear of names, numbers and gadgets from any existing show.
+
+The six newest gadgets: the Plunger Fishing Rod drags burglars back, the Gumball Mixer speeds up as it cranks, the Yo-Yo Cycle hits on the way out and back, the Hotline boosts everything it connects, the Soda Straw Cannon soaks a straight line, and the Saturday Morning Zapper heats up and spots disguises.
 
 ## Characters
 * **June**, inventor. Goggles, star pajamas, tool belt. Calm, bossy, brilliant.
@@ -33,11 +58,11 @@ Each burglar asks a different question:
 
 | Burglar | Problem | Answer |
 | --- | --- | --- |
-| Tiptoer, Raccoon | Crowds | Marshmallows, Boom Box |
+| Tiptoer, Raccoon | Crowds | Marshmallows, Pot Lid Monkey |
 | Scooter | Speed | Goo, Bubbles |
-| Cushion Guy | Padding shrinks every hit | Tickle Bot, Lullaby Mode |
+| Cushion Guy | Padding shrinks every hit | Tickle-in-the-Box, Sleepy Monkey |
 | Raincoat | Immune to goo | Socks, Bubbles |
-| Potted Plant | Hidden until close | Night-Light |
+| Potted Plant | Hidden until close | Firefly Jar |
 | Balloonist | Floats over goo and ducks | Socks, Marshmallows |
 | Coach | Speeds up friends | Aim at him early |
 | Tunnel Tim | Digs under gadgets for a moment | Goo, or cover the whole path |

@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.1.0 (December 29, 2026)
+**Every gadget except the Sock Slinger redesigned from scratch.** New rule: one oversized household object, one big silly move.
+* Marshmallow Mortar is now the Marshmallow Toaster, Goo Geyser the Slime Soaker, Bubble-O-Matic the Bubble Tuba, Popcorn Popper the Popcorn Volcano, Tickle Bot the Tickle-in-the-Box, Night-Light the Firefly Jar, Plunger Yoinker the Plunger Fishing Rod, Boom Box the Pot Lid Monkey, Snow Machine the Blizzard Fridge, Gumball Blaster the Gumball Mixer, Wind-Up Ducks Mama Duck, Piggy Bank the Lemonade Stand, Paper Airplane Launcher Stapler Airways, Yo-Yo Cannon the Yo-Yo Cycle, Tin Can Phones the Hotline, Soda Fizzler the Soda Straw Cannon, and Flashlight Zapper the Saturday Morning Zapper
+* New sounds and new signature animations to match. Squash and stretch added
+* Prices, power and unlocks are the same, and saved progress carries over
+
 ## 6.0.0 (December 28, 2026)
 **The Past-Bedtime Bureau.** The pillow fort is now the headquarters of a secret club.
 * Story rewritten from start to finish. June is Agent Zipper, Theo is Agent Crumbs, Biscuit is Agent Woof, and somebody called "S." keeps leaving notes. The burglars are the same burglars

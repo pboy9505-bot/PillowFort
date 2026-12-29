@@ -127,7 +127,7 @@
       this.wave++; const n = this.wave; let cnt = 0;
       this.waveDef(n).forEach((g, gi) => { for (let i = 0; i < g.n; i++) { this.spawns.push({ t: this.t + 0.4 + g.delay + i * g.gap, type: g.type, path: g.path < 0 ? (i + gi) % this.routes.length : g.path, wave: n }); cnt++; } });
       this.spawns.sort((a, b) => a.t - b.t); this.waveLeft[n] = cnt;
-      this.emit('wave', { n }); return true;
+      this.emit('wave', { n }); const phone = this.towers.find(t => t.type === 'can'); if (phone) this.emit('ring', { x: phone.x, y: phone.y }); return true;
     }
     hpMul(wave) {
       const L = this.level, base = L.hp * this.diff.hp; let m = base * (1 + L.grow * (wave - 1));

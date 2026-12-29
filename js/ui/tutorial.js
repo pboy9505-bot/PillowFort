@@ -21,7 +21,7 @@
     { say: 'Keep defending. Build more if you have the gears!', wait: 'crowd', ok: { card: () => true, place: () => true, select: () => true, up: () => true, close: () => true } },
     { say: 'It\'s getting crowded! Tap Pillow Drop.', at: node('[data-a=pillow]'), wait: 'aim', ok: { help: d => d === 'pillow' }, hold: true, enter: () => { step = null; const x = $('#info .x'); if (x) x.click(); } },
     { say: 'Now tap the burglars to drop pillows on them.', at: () => { const e = P.G.enemies.slice().sort((a, b) => P.G.togo(a) - P.G.togo(b))[1] || P.G.enemies[0]; const c = P.view.cellRect((e ? e.x : 3.5) - 0.9, (e ? e.y : 3.5) - 0.9), k = 1.8; return { left: P.view.tall ? c.left : c.left, top: c.top, width: c.width * k, height: c.height * k }; }, wait: 'help', ok: { help: () => false }, hold: true },
-    { say: 'FLUMP! Helpers are free, but they need time to recharge. That\'s everything. Try a Marshmallow Mortar for crowds. Goggles on, agent!', tap: true, hold: true }
+    { say: 'FLUMP! Helpers are free, but they need time to recharge. That\'s everything. Try a Marshmallow Toaster for crowds. Goggles on, agent!', tap: true, hold: true }
   ];
   const T = OPF.Tutorial = {
     on: false, hold: false,
