@@ -301,7 +301,7 @@
           let best = null; this.routes.forEach((rt, i) => { const d = rt.near(t.x, t.y, R); if (d !== null && this.enemies.some(e => e.path === i && !e.D.fly && e.d < d + 0.6 && e.d > d - s.reach)) { if (!best || Math.random() < 0.5) best = { i, d }; } });
           if (!best) continue;
           for (let i = 0; i < (s.multi || 1); i++) this.ducks.push({ path: best.i, d: best.d + 0.35 * i, end: Math.max(0.2, best.d - s.reach), bumps: s.bumps, dmg: D, big: s.big, knock: s.knock, hit: {}, src: t, x: t.x, y: t.y, born: 0, fx: t.x, fy: t.y });
-          t.cool = 1 / s.rate; t.kick = 1; t.max = t.cool; this.emit('quack', { x: t.x, y: t.y, by: t }); continue;
+          t.cool = 1 / s.rate; t.kick = 1; { const to = this.routes[best.i].at(best.d); t.tx = to.x; t.ty = to.y; } t.max = t.cool; this.emit('quack', { x: t.x, y: t.y, by: t }); continue;
         }
         L = this.inRange(t, R);
         if (t.type === 'bubble') L = L.filter(e => e.hold <= 0 && !(e.bubCd > this.t));

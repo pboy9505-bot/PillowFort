@@ -1,5 +1,14 @@
 # Changelog
 
+## 7.0.0 (December 29, 2026)
+**The Junk Arsenal.** Every gadget is now a homemade blaster or a wild contraption.
+* The Sock Slinger is a real giant slingshot that stretches and snaps
+* New: Trash Can Mortar (Phil's idea), Slime Extinguisher, Bubble Bazooka, Popcorn Blunderbuss, Feather Drill, Plunger Harpoon, Boom Box Bazooka, Snow Cone Cannon, Gumball Gatling, Duck Launcher, Paper Plane Crossbow, Yo-Yo Launcher, Soda Blaster and Hair Dryer Ray Gun
+* Contraptions: Pedal Spotlight, Tin Can Radio and Gear Maker
+* The appliances and animals from 6.1 are gone
+* New sounds to match, and smaller upgrade arrows so they stop covering the gadgets
+* Prices, power and unlocks are the same, and saved progress carries over
+
 ## 6.1.0 (December 29, 2026)
 **Every gadget except the Sock Slinger redesigned from scratch.** New rule: one oversized household object, one big silly move.
 * Marshmallow Mortar is now the Marshmallow Toaster, Goo Geyser the Slime Soaker, Bubble-O-Matic the Bubble Tuba, Popcorn Popper the Popcorn Volcano, Tickle Bot the Tickle-in-the-Box, Night-Light the Firefly Jar, Plunger Yoinker the Plunger Fishing Rod, Boom Box the Pot Lid Monkey, Snow Machine the Blizzard Fridge, Gumball Blaster the Gumball Mixer, Wind-Up Ducks Mama Duck, Piggy Bank the Lemonade Stand, Paper Airplane Launcher Stapler Airways, Yo-Yo Cannon the Yo-Yo Cycle, Tin Can Phones the Hotline, Soda Fizzler the Soda Straw Cannon, and Flashlight Zapper the Saturday Morning Zapper

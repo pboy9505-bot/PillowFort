@@ -8,32 +8,32 @@ June and Theo run the Past-Bedtime Bureau, a secret club with one rule: grown-up
 
 House style: a crescent moon badge, silly acronyms that really do spell the word, and gadgets built only from things found around a house.
 
-**The gadget rule:** one oversized household object you can name from across the room, doing one big silly move. If a design needs a second look to understand, start over. No piles of small parts.
+**The gadget rule (set by Phil, version 7):** two families, nothing else.
+* **Blasters** do the fighting. Two or three pieces of junk taped into something you could aim: a barrel, a grip and trigger, and ammo you can see. They wind up, kick back and reload.
+* **Contraptions** do the helping (Pedal Spotlight, Tin Can Radio, Gear Maker). Wheels, cogs and cranks that never stop moving.
 
-| Gadget | The object | The move |
-| --- | --- | --- |
-| Sock Slinger | Leaf blower and mailing tube | Kicks back and fires |
-| Marshmallow Toaster | Toaster | Lever drops, DING, up they go |
-| Slime Soaker | Water blaster | Pumps, then sprays |
-| Bubble Tuba | Garden hose tuba | The horn swells and blows |
-| Popcorn Volcano | Science fair volcano | Rumbles and erupts |
-| Tickle-in-the-Box | Jack-in-the-box | The head springs out on a coil |
-| Firefly Jar | Pickle jar | Fireflies drift and glow |
-| Plunger Fishing Rod | Fishing rod | Casts, hooks, reels |
-| Pot Lid Monkey | Sock monkey | Crashes two lids |
-| Blizzard Fridge | Fridge | The door flies open |
-| Gumball Mixer | Kitchen mixer | Beaters spin up |
-| Mama Duck | Rubber duck | A duckling marches out of the hatch |
-| Lemonade Stand | Lemonade stand | Coins jump after each wave |
-| Stapler Airways | Stapler | CHOMP |
-| Yo-Yo Cycle | Bicycle fork and yo-yo | Rolls out and back on a string |
-| The Hotline | Rotary telephone | Rings and rattles |
-| Soda Straw Cannon | Paper cup and straw | Swells, squashes, sprays |
-| Saturday Morning Zapper | Television | Sparks jump between the antennas |
+Tried and dropped: appliances, animals and furniture just sitting on a board. If it does not look like a kid could aim it or crank it, it is not a gadget.
 
- This is an original club. Keep it clear of names, numbers and gadgets from any existing show.
-
-The six newest gadgets: the Plunger Fishing Rod drags burglars back, the Gumball Mixer speeds up as it cranks, the Yo-Yo Cycle hits on the way out and back, the Hotline boosts everything it connects, the Soda Straw Cannon soaks a straight line, and the Saturday Morning Zapper heats up and spots disguises.
+| Gadget | Made from |
+| --- | --- |
+| Sock Slinger | Forked branch, exercise band |
+| Trash Can Mortar (Phil's idea) | Trash can, wagon wheels |
+| Slime Extinguisher | Fire extinguisher |
+| Bubble Bazooka | Drainpipe, fan, dish soap, hoop |
+| Popcorn Blunderbuss | Popcorn machine, brass horn, chair leg |
+| Feather Drill | Power drill, feather duster, scissor gate |
+| Pedal Spotlight | Bicycle wheel, car battery, mixing bowl |
+| Plunger Harpoon | Vacuum pipe, plunger, fishing reel |
+| Boom Box Bazooka | Stereo, giant horn |
+| Snow Cone Cannon | Ice crusher, paper cone |
+| Gumball Gatling | Wrapping paper tubes, gumball globe |
+| Duck Launcher | Moving box, stove pipes, rubber ducks |
+| Gear Maker | Cogs, funnel, stove pipe |
+| Paper Plane Crossbow | Yardsticks, broom, rubber band |
+| Yo-Yo Launcher | Two boards, giant yo-yo, spool of string |
+| Tin Can Radio | Umbrella, cogs, soup cans |
+| Soda Blaster | Two soda bottles, duct tape |
+| Hair Dryer Ray Gun | Hair dryer, flashlight, toy spring, batteries |
 
 ## Characters
 * **June**, inventor. Goggles, star pajamas, tool belt. Calm, bossy, brilliant.
@@ -58,11 +58,11 @@ Each burglar asks a different question:
 
 | Burglar | Problem | Answer |
 | --- | --- | --- |
-| Tiptoer, Raccoon | Crowds | Marshmallows, Pot Lid Monkey |
+| Tiptoer, Raccoon | Crowds | Marshmallows, Boom Box Bazooka |
 | Scooter | Speed | Goo, Bubbles |
-| Cushion Guy | Padding shrinks every hit | Tickle-in-the-Box, Sleepy Monkey |
+| Cushion Guy | Padding shrinks every hit | Feather Drill, Lullaby Mode |
 | Raincoat | Immune to goo | Socks, Bubbles |
-| Potted Plant | Hidden until close | Firefly Jar |
+| Potted Plant | Hidden until close | Pedal Spotlight |
 | Balloonist | Floats over goo and ducks | Socks, Marshmallows |
 | Coach | Speeds up friends | Aim at him early |
 | Tunnel Tim | Digs under gadgets for a moment | Goo, or cover the whole path |

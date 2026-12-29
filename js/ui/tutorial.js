@@ -8,7 +8,7 @@
     { say: 'They are after our secret pillow fort. Every burglar who gets there steals pillows.', at: () => { const f = P.G.level.fort, a = P.view.cellRect(f[0], f[1] - 1), b = P.view.cellRect(f[0], f[1]); return { left: Math.min(a.left, b.left) - 6, top: Math.min(a.top, b.top) - 6, width: Math.max(a.left, b.left) + a.width - Math.min(a.left, b.left) + 12, height: Math.max(a.top, b.top) + a.height - Math.min(a.top, b.top) + 12 }; }, tap: true, hold: true },
     { say: 'This counts our pillows. If it hits zero, the fort falls!', at: node('#hud-pillows'), tap: true, hold: true },
     { say: 'Gears pay for gadgets. We start with a few.', at: node('#hud-gears'), tap: true, hold: true },
-    { say: 'Let\'s build one. Tap the Sock Slinger. It is mostly a leaf blower.', at: node('[data-t=sock]'), wait: 'choose', ok: { card: d => d === 'sock' }, hold: true },
+    { say: 'Let\'s build one. Tap the Sock Slinger. Never leave home without one.', at: node('[data-t=sock]'), wait: 'choose', ok: { card: d => d === 'sock' }, hold: true },
     { say: 'Now tap the glowing square. Corners are the best spots, because burglars walk past twice.', at: spotCell, only: OPF.LEVELS[0].tut, wait: 'build', ok: { place: d => d[0] === OPF.LEVELS[0].tut[0] && d[1] === OPF.LEVELS[0].tut[1], card: d => d === 'sock' }, hold: true, redo: 4 },
     { say: 'Perfect! Now tap Start to let the first wave in.', at: node('#b-go'), wait: 'wave', ok: { wave: () => true } },
     { say: 'Look at it go! Burglars never get hurt. They just get so flustered that they run home.', wait: 'ev:ko', ok: {} },
@@ -21,7 +21,7 @@
     { say: 'Keep defending. Build more if you have the gears!', wait: 'crowd', ok: { card: () => true, place: () => true, select: () => true, up: () => true, close: () => true } },
     { say: 'It\'s getting crowded! Tap Pillow Drop.', at: node('[data-a=pillow]'), wait: 'aim', ok: { help: d => d === 'pillow' }, hold: true, enter: () => { step = null; const x = $('#info .x'); if (x) x.click(); } },
     { say: 'Now tap the burglars to drop pillows on them.', at: () => { const e = P.G.enemies.slice().sort((a, b) => P.G.togo(a) - P.G.togo(b))[1] || P.G.enemies[0]; const c = P.view.cellRect((e ? e.x : 3.5) - 0.9, (e ? e.y : 3.5) - 0.9), k = 1.8; return { left: P.view.tall ? c.left : c.left, top: c.top, width: c.width * k, height: c.height * k }; }, wait: 'help', ok: { help: () => false }, hold: true },
-    { say: 'FLUMP! Helpers are free, but they need time to recharge. That\'s everything. Try a Marshmallow Toaster for crowds. Goggles on, agent!', tap: true, hold: true }
+    { say: 'FLUMP! Helpers are free, but they need time to recharge. That\'s everything. Try a Trash Can Mortar for crowds. Goggles on, agent!', tap: true, hold: true }
   ];
   const T = OPF.Tutorial = {
     on: false, hold: false,

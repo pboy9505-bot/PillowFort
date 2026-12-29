@@ -1,6 +1,6 @@
 # Project status
 
-**Version 6.1.0** (December 28, 2026). Complete and playable from start to finish.
+**Version 7.0.0** (December 29, 2026). Complete and playable from start to finish.
 
 Read this file and `docs/GAME_DESIGN.md` before making a significant change.
 
